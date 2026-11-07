@@ -1,0 +1,50 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam dpi 140
+
+package "Етап 1: Підготовка даних та офлайн навчання" as Stage1 {
+  [Amazon Employee Access Dataset\n(32 769 рядків, OpenML ID: 4135)] as RawData
+  [Очищення та 5-Fold Stratified Split] as Split
+  [M-estimate Target Encoding (m=10)\n(RESOURCE, MGR_ID, DEPTNAME)] as TargetEnc
+  [CatBoost Classifier\n(ROC-AUC: 0.8608, F1: 0.653)] as CatBoost
+  [Isolation Forest\n(Детекція аномальних нічних сплесків)] as iForest
+  
+  RawData -> Split
+  Split -> TargetEnc
+  TargetEnc --> CatBoost : навчання
+  TargetEnc --> iForest : навчання
+}
+
+package "Етап 2: Експорт моделей у відкриті формати" as Stage2 {
+  file "catboost_access.onnx\n(Відкритий формат ONNX)" as ONNXFile
+  file "isolation_forest.json\n(Параметри дерев розбиття)" as ForestConfig
+  CatBoost --> ONNXFile : експорт skl2onnx
+  iForest --> ForestConfig : серіалізація ваг
+}
+
+package "Етап 3: Продакшн інференс оракула (Node.js)" as Stage3 {
+  [onnxruntime-node Engine\n(Локальне виконання < 5 мс)] as RuntimeEngine
+  [Детектор аномалій сесій\n(Потоковий моніторинг частоти)] as AnomalyEngine
+  ONNXFile ..> RuntimeEngine : завантаження ваг
+  ForestConfig ..> AnomalyEngine : завантаження конфігурації
+}
+
+package "Етап 4: Інтеграція зі смарт-контрактами (Viem)" as Stage4 {
+  [Генерація evidenceHash\nkeccak256(rec, score, ts)] as HashGen
+  [AccessRequestManager.sol\n(attachRecommendation)] as ARMContract
+  [AuditAndRestrictionOracle.sol\n(restrictUser)] as AROContract
+
+  RuntimeEngine --> HashGen : прогноз схвалення
+  AnomalyEngine --> HashGen : детекція аномалії
+  HashGen --> ARMContract : tx: attachRecommendation()
+  HashGen --> AROContract : tx: restrictUser()
+}
+
+Stage1 -down-> Stage2
+Stage2 -down-> Stage3
+Stage3 -down-> Stage4
+@enduml

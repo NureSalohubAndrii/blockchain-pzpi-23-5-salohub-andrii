@@ -1,0 +1,52 @@
+@startuml
+autonumber
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam dpi 150
+
+actor "Працівник" as Emp
+participant "React UI" as UI
+participant "ARM.sol\n(Заявки)" as ARM
+participant "Оракул\n(Node.js)" as Oracle
+participant "CatBoost\n(ONNX)" as ML
+database "PostgreSQL\n(Off-chain)" as DB
+actor "Власник\nресурсу" as Owner
+participant "ACM.sol\n(Права)" as ACM
+
+Emp -> UI: Запит доступу (ресурс, строк)
+UI -> ARM: submitRequest(resId, duration)
+activate ARM
+ARM -> ARM: Заявка створена [PENDING]
+ARM -->> Oracle: Event AccessRequested(reqId)
+deactivate ARM
+
+activate Oracle
+Oracle -> DB: Запит посадових ознак
+DB --> Oracle: {dept, title, role_code}
+Oracle -> ML: Інференс моделі
+activate ML
+ML --> Oracle: {rec: APPROVE, score: 96%}
+deactivate ML
+Oracle -> ARM: attachRecommendation(reqId, APPROVE, 9600, hash)
+deactivate Oracle
+
+activate ARM
+ARM -> ARM: Статус -> [RECOMMENDED]
+ARM -->> UI: Event RecommendationAttached
+deactivate ARM
+
+Owner -> UI: Перегляд заявки з порадою ШІ (96% APPROVE)
+Owner -> ARM: approveRequest(reqId) [транзакція]
+activate ARM
+ARM -> ARM: Статус -> [APPROVED]
+ARM -> ACM: grantAccess(user, resId, duration)
+activate ACM
+ACM -> ACM: permissions[user][res] = {isActive: true, exp: now+dur}
+ACM -->> UI: Event AccessGranted(user, resId, exp)
+deactivate ACM
+deactivate ARM
+
+UI -->> Emp: Доступ активовано! Таймер TTL діє
+@enduml

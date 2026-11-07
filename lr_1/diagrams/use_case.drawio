@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.0.0" type="device">
+  <diagram id="usecase-diagram" name="Система адаптивного керування доступом">
+    <mxGraphModel dx="1400" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="shape=rect;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="160" y="30" width="840" height="850" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Система адаптивного керування правами доступу" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="185" y="42" width="600" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Рівень 1: Базові дії" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=2;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="180" y="78" width="200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Рівень 2: Розширення («extend»)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=2;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="425" y="78" width="235" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Рівень 3: Включення («include») / API" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=2;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="705" y="78" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#CBD5E1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="410" y="110" as="sourcePoint" />
+            <mxPoint x="410" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#CBD5E1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="110" as="sourcePoint" />
+            <mxPoint x="685" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" value="Працівник" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="165" width="42" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="Власник ресурсу" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="310" width="42" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="Адміністратор безпеки" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="605" width="42" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="&amp;lt;&amp;lt;system&amp;gt;&amp;gt;&amp;#xa;ШІ-оракул" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=1.5;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="245" width="42" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="&amp;lt;&amp;lt;system&amp;gt;&amp;gt;&amp;#xa;Сервіс 2FA TOTP" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=1.5;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="755" width="42" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Подання заявки на доступ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="195" y="140" width="175" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Перегляд активних прав та TTL" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="195" y="215" width="175" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Розгляд заявки на доступ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="195" y="310" width="175" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Моніторинг інцидентів безпеки" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="195" y="530" width="175" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Розслідування інциденту аномалії" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="195" y="690" width="175" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Відхилення заявки на доступ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="445" y="390" width="200" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Тимчасове обмеження доступу" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="445" y="600" width="200" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Розблокування користувача з 2FA" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="445" y="770" width="200" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Фіксація заявки в смарт-контракті" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="140" width="215" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Генерація ШІ-рекомендації" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="260" width="215" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Надання прав у смарт-контракті" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="340" width="215" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Фіксація події в журналі аудиту" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="600" width="215" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Криптографічна верифікація TOTP" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="770" width="215" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#0F172A;" edge="1" source="22" target="9" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#0F172A;" edge="1" source="22" target="10" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#0F172A;" edge="1" source="23" target="11" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#0F172A;" edge="1" source="24" target="12" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#0F172A;" edge="1" source="24" target="13" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#0F172A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="14" target="11" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#0F172A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="15" target="12" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#0F172A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="16" target="13" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#0F172A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="9" target="17" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#0F172A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="11" target="18" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="40" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#0F172A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="11" target="19" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#0F172A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="15" target="20" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="42" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#0F172A;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="16" target="21" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="43" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#0F172A;" edge="1" source="18" target="25" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="44" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#0F172A;" edge="1" source="21" target="26" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

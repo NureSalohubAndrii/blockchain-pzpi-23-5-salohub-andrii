@@ -1,0 +1,49 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam dpi 150
+
+package "1. Клієнтський рівень (Frontend Tier)" as ClientTier {
+  [React SPA Web Application] as ReactApp
+  [MetaMask Injected Provider] as MetaMask
+  ReactApp ..> MetaMask : EIP-1193 / Viem
+}
+
+package "2. Позаланцюговий рівень (Off-Chain Services)" as OffChainTier {
+  package "Сервіс-оракул (Node.js / TypeScript)" as OracleBox {
+    [Oracle Daemon Service] as OracleDaemon
+    [ONNX Runtime Engine] as ONNXEngine
+    [TOTP 2FA Service] as TOTPAuth
+    OracleDaemon --> ONNXEngine : CatBoost (.onnx)
+    OracleDaemon --> TOTPAuth : RFC 6238
+  }
+  database "PostgreSQL 16" as OffChainDB {
+    [Телеметрія сесій]
+    [GDPR Профілі]
+  }
+  OracleDaemon -right-> OffChainDB : збереження логів
+}
+
+package "3. Блокчейн рівень (Ethereum Sepolia EVM)" as BlockchainTier {
+  [AccessRequestManager.sol] as ARM
+  [AuditAndRestrictionOracle.sol] as ARO
+  [AccessControlManager.sol] as ACM
+
+  ARM --> ACM : grantAccess()
+  ARO --> ACM : setRestrictedStatus()
+}
+
+ClientTier -down-> OffChainTier
+OffChainTier -down-> BlockchainTier
+
+ReactApp --> OracleDaemon : HTTPS (REST API)
+MetaMask --> ARM : submitRequest(), approveRequest()
+MetaMask --> ACM : checkAccess()
+
+OracleDaemon --> ARM : WebSocket: AccessRequested
+OracleDaemon --> ARM : tx: attachRecommendation()
+OracleDaemon --> ARO : tx: restrictUser()
+@enduml

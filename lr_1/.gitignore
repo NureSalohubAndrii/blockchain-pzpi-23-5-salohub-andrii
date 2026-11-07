@@ -1,0 +1,25 @@
+# Dependency directories
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Hardhat & Solc artifacts
+artifacts/
+cache/
+typechain/
+typechain-types/
+
+# Environment files and secrets
+.env
+*.pem
+*.key
+private_key.txt
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

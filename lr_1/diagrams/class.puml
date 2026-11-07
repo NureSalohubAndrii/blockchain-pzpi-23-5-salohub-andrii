@@ -1,0 +1,122 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam dpi 160
+
+enum RequestStatus {
+  PENDING
+  RECOMMENDED
+  APPROVED
+  REJECTED
+}
+
+enum Recommendation {
+  NONE
+  APPROVE
+  REJECT
+}
+
+class UserPermission <<struct>> {
+  + isActive: bool
+  + expirationTimestamp: uint256
+}
+
+class Request <<struct>> {
+  + id: uint256
+  + applicant: address
+  + resourceId: bytes32
+  + durationSeconds: uint256
+  + status: RequestStatus
+  + recommendation: Recommendation
+  + confidenceScore: uint16
+  + evidenceHash: bytes32
+}
+
+class AuditRecord <<struct>> {
+  + incidentId: uint256
+  + user: address
+  + timestamp: uint256
+  + reason: string
+  + evidenceHash: bytes32
+}
+
+class AccessControlManager {
+  - permissions: mapping(address => mapping(bytes32 => UserPermission))
+  - restrictedUsers: mapping(address => bool)
+  - admin: address
+  --
+  <<modifier>> + onlyAdmin()
+  <<modifier>> + onlyAuthorizedCaller()
+  --
+  + grantAccess(user: address, resId: bytes32, duration: uint256): void
+  + revokeAccess(user: address, resId: bytes32): void
+  + setRestrictedStatus(user: address, restricted: bool, reason: string): void
+  + checkAccess(user: address, resId: bytes32): bool
+  + isRestricted(user: address): bool
+  --
+  <<event>> + AccessGranted(user, resId, expiration)
+  <<event>> + AccessRevoked(user, resId)
+  <<event>> + UserRestricted(user, reason)
+  --
+  <<error>> + NotOwner()
+  <<error>> + UserIsRestricted(user)
+  <<error>> + PermissionExpired(user, resId)
+}
+
+class AccessRequestManager {
+  - requests: mapping(uint256 => Request)
+  - requestCounter: uint256
+  - acm: AccessControlManager
+  - oracleAddress: address
+  --
+  <<modifier>> + onlyOracle()
+  <<modifier>> + onlyResourceOwner(resId: bytes32)
+  --
+  + submitRequest(resId: bytes32, duration: uint256): uint256
+  + attachRecommendation(reqId: uint256, rec: uint8, score: uint16, hash: bytes32): void
+  + approveRequest(reqId: uint256): void
+  + rejectRequest(reqId: uint256, reason: string): void
+  + getRequest(reqId: uint256): Request
+  --
+  <<event>> + RequestSubmitted(reqId, applicant, resId)
+  <<event>> + RecommendationAttached(reqId, rec, score)
+  <<event>> + RequestApproved(reqId, approver)
+  --
+  <<error>> + NotOracle()
+  <<error>> + NotResourceOwner()
+  <<error>> + ApplicantIsRestricted()
+}
+
+class AuditAndRestrictionOracle {
+  - auditTrail: AuditRecord[]
+  - usedTOTPProofs: mapping(bytes32 => bool)
+  - oracleSigner: address
+  - acm: AccessControlManager
+  --
+  <<modifier>> + onlyAdmin()
+  <<modifier>> + onlyOracle()
+  --
+  + restrictUser(user: address, reason: string, evidenceHash: bytes32): uint256
+  + unrestrictWithTOTP(user: address, totpTime: uint256, signature: bytes): void
+  + logAccessAttempt(user: address, resId: bytes32, granted: bool, sessionHash: bytes32): void
+  + getIncident(incidentId: uint256): AuditRecord
+  --
+  <<event>> + AnomalyDetectedAndRestricted(incidentId, user, reason)
+  <<event>> + UserUnrestrictedByAdmin(incidentId, user, admin)
+  --
+  <<error>> + NotSecurityAdmin()
+  <<error>> + InvalidTOTPProof()
+  <<error>> + ProofAlreadyUsed()
+}
+
+AccessRequestManager --> AccessControlManager : "grantAccess()"
+AuditAndRestrictionOracle --> AccessControlManager : "setRestrictedStatus()"
+AccessControlManager *-- UserPermission
+AccessRequestManager *-- Request
+AuditAndRestrictionOracle *-- AuditRecord
+Request o-- RequestStatus
+Request o-- Recommendation
+@enduml
