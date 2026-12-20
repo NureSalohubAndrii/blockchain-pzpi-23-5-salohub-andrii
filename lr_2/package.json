@@ -1,0 +1,46 @@
+{
+  "name": "lr_2",
+  "version": "1.0.0",
+  "description": "Лабораторна робота №2: Реалізація блокчейн-частини системи адаптивного керування доступом",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "gas-report": "REPORT_GAS=true hardhat test",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "seed": "hardhat run scripts/seed.ts --network localhost",
+    "scenario": "hardhat run scripts/scenario.ts",
+    "scenario:sepolia": "hardhat run scripts/scenario.ts --network sepolia",
+    "oracle:stub": "hardhat run scripts/oracle-stub.ts --network localhost",
+    "verify:integrity": "hardhat run scripts/verify-integrity.ts",
+    "gas:benchmark": "hardhat run scripts/gas-benchmark.ts",
+    "slither": "hardhat clean && hardhat compile && slither . --config-file slither.config.json --hardhat-ignore-compile --fail-high"
+  },
+  "author": "Салогуб А. С. (ПЗПІ-23-5)",
+  "license": "MIT",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.6",
+    "@nomicfoundation/hardhat-ethers": "^3.0.5",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.10",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@nomicfoundation/hardhat-verify": "^2.0.6",
+    "@typechain/ethers-v6": "^0.5.1",
+    "@typechain/hardhat": "^9.1.0",
+    "@types/chai": "^4.3.14",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.12.7",
+    "chai": "^4.4.1",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.11.1",
+    "hardhat": "^2.22.3",
+    "hardhat-gas-reporter": "^1.0.10",
+    "solidity-coverage": "^0.8.12",
+    "ts-node": "^10.9.2",
+    "typechain": "^8.3.2",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "ethPriceUsd": 3000,
+  "deployments": {
+    "AccessControlManager": 867585,
+    "AccessRequestManager": 1652734,
+    "AuditAndRestrictionOracle": 1600651,
+    "TotalDeployment": 4120970,
+    "AccessRequestManagerUnoptimized": 1034974
+  },
+  "functions": [
+    {
+      "contract": "AccessControlManager",
+      "functionName": "setResourceOwner",
+      "gasUsed": 48596
+    },
+    {
+      "contract": "AccessRequestManager",
+      "functionName": "submitRequest",
+      "gasUsed": 132258
+    },
+    {
+      "contract": "AccessRequestManager",
+      "functionName": "attachRecommendation",
+      "gasUsed": 82141
+    },
+    {
+      "contract": "AccessRequestManager",
+      "functionName": "approveRequest",
+      "gasUsed": 73924
+    },
+    {
+      "contract": "AccessRequestManager",
+      "functionName": "rejectRequest",
+      "gasUsed": 63381
+    },
+    {
+      "contract": "AccessRequestManager",
+      "functionName": "cancelRequest",
+      "gasUsed": 30736
+    },
+    {
+      "contract": "AccessRequestManager",
+      "functionName": "expireRequest",
+      "gasUsed": 32449
+    },
+    {
+      "contract": "AccessRequestManager",
+      "functionName": "setRequestValidityPeriod",
+      "gasUsed": 30510
+    },
+    {
+      "contract": "AccessRequestManager",
+      "functionName": "replaceOracle",
+      "gasUsed": 58409
+    },
+    {
+      "contract": "AuditAndRestrictionOracle",
+      "functionName": "restrictUser",
+      "gasUsed": 153468
+    },
+    {
+      "contract": "AuditAndRestrictionOracle",
+      "functionName": "unrestrictWithTOTP",
+      "gasUsed": 75476
+    },
+    {
+      "contract": "AuditAndRestrictionOracle",
+      "functionName": "anchorAuditBatch",
+      "gasUsed": 96466
+    },
+    {
+      "contract": "AuditAndRestrictionOracle",
+      "functionName": "replaceOracle",
+      "gasUsed": 58415
+    },
+    {
+      "contract": "AuditAndRestrictionOracle",
+      "functionName": "replaceTotpSigner",
+      "gasUsed": 31016
+    },
+    {
+      "contract": "AccessControlManager",
+      "functionName": "revokeAccess",
+      "gasUsed": 31612
+    },
+    {
+      "contract": "AccessControlManager",
+      "functionName": "pause",
+      "gasUsed": 46997
+    },
+    {
+      "contract": "AccessControlManager",
+      "functionName": "unpause",
+      "gasUsed": 25077
+    }
+  ],
+  "optimizations": [
+    {
+      "operation": "submitRequest (Struct Packing + uint64 + unchecked)",
+      "beforeGas": 221962,
+      "afterGas": 132258,
+      "savedGas": 89704,
+      "savedPercent": 40.41
+    },
+    {
+      "operation": "attachRecommendation (Packed slot + bytes32 vs string)",
+      "beforeGas": 121847,
+      "afterGas": 82141,
+      "savedGas": 39706,
+      "savedPercent": 32.59
+    },
+    {
+      "operation": "approveRequest (immutable ACM + Custom Errors)",
+      "beforeGas": 76319,
+      "afterGas": 73924,
+      "savedGas": 2395,
+      "savedPercent": 3.14
+    }
+  ],
+  "mainScenario": {
+    "steps": [
+      {
+        "step": "submitRequest",
+        "gas": 132258
+      },
+      {
+        "step": "attachRecommendation",
+        "gas": 82141
+      },
+      {
+        "step": "approveRequest",
+        "gas": 73924
+      },
+      {
+        "step": "restrictUser",
+        "gas": 153468
+      },
+      {
+        "step": "unrestrictWithTOTP",
+        "gas": 75476
+      },
+      {
+        "step": "anchorAuditBatch",
+        "gas": 96466
+      }
+    ],
+    "totalGas": 613733,
+    "networksComparison": [
+      {
+        "network": "Ethereum L1 (Normal, 5 gwei)",
+        "gasPriceGwei": 5,
+        "eth": 0.003069,
+        "usd": 9.206
+      },
+      {
+        "network": "Ethereum L1 (High, 30 gwei)",
+        "gasPriceGwei": 30,
+        "eth": 0.018412,
+        "usd": 55.236
+      },
+      {
+        "network": "Arbitrum One (0.05 gwei)",
+        "gasPriceGwei": 0.05,
+        "eth": 0.000031,
+        "usd": 0.0921
+      },
+      {
+        "network": "Optimism (0.02 gwei)",
+        "gasPriceGwei": 0.02,
+        "eth": 0.000012,
+        "usd": 0.0368
+      },
+      {
+        "network": "Base (0.01 gwei)",
+        "gasPriceGwei": 0.01,
+        "eth": 0.000006,
+        "usd": 0.0184
+      },
+      {
+        "network": "Polygon PoS (30 gwei POL @ $0.50)",
+        "gasPriceGwei": 30,
+        "eth": 0.018412,
+        "usd": 0.0092
+      }
+    ]
+  }
+}

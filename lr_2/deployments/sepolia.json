@@ -1,0 +1,11 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployedAt": "2026-12-20T16:36:16.042Z",
+  "admin": "0x8E5e55FC05cb8D7AF1C337BF74728eE53BaB6417",
+  "oracle": "0x8E5e55FC05cb8D7AF1C337BF74728eE53BaB6417",
+  "totpSigner": "0x8E5e55FC05cb8D7AF1C337BF74728eE53BaB6417",
+  "accessControlManager": "0xcCA6e407Df678A7606E392B8B2d34e6E50F3E895",
+  "accessRequestManager": "0x15B9fEA86831d825f280DBA19459121cFdeEc4af",
+  "auditAndRestrictionOracle": "0xAB53d4896Bbb5f1D44a782A34e461978C7E9a2bc"
+}

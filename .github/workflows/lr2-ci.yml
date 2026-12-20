@@ -1,0 +1,72 @@
+name: Smart Contracts CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test-coverage-slither:
+    name: Compile, Test, Coverage & Slither
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        working-directory: lr_2
+        run: npm ci || npm install
+
+      - name: Compile contracts
+        working-directory: lr_2
+        run: npx hardhat compile
+
+      - name: Run unit and integration tests
+        working-directory: lr_2
+        run: npx hardhat test
+
+      - name: Check code coverage (>= 85% statements & branches)
+        working-directory: lr_2
+        run: |
+          npx hardhat coverage
+          node -e '
+            const cov = require("./coverage.json");
+            let sTot = 0, sHit = 0, bTot = 0, bHit = 0;
+            for (const f of Object.values(cov)) {
+              for (const c of Object.values(f.s)) { sTot++; if (c > 0) sHit++; }
+              for (const arr of Object.values(f.b)) { for (const c of arr) { bTot++; if (c > 0) bHit++; } }
+            }
+            const sPct = (sHit / sTot) * 100;
+            const bPct = (bHit / bTot) * 100;
+            console.log(`Statements: ${sPct.toFixed(2)}%, Branches: ${bPct.toFixed(2)}%`);
+            if (sPct < 85 || bPct < 85) {
+              console.error("Coverage below 85% threshold!");
+              process.exit(1);
+            }
+          '
+
+      - name: Setup Python for Slither
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Slither and solc-select
+        run: |
+          pip3 install slither-analyzer solc-select
+          solc-select install 0.8.24
+          solc-select use 0.8.24
+
+      - name: Recompile clean artifacts for Slither
+        working-directory: lr_2
+        run: npx hardhat clean && npx hardhat compile
+
+      - name: Run Slither static analysis
+        working-directory: lr_2
+        run: slither . --config-file slither.config.json --hardhat-ignore-compile --fail-high

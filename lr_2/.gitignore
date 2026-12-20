@@ -1,0 +1,10 @@
+node_modules/
+.env
+artifacts/
+cache/
+coverage/
+coverage.json
+typechain-types/
+offchain/data/
+.DS_Store
+deployments/localhost.json

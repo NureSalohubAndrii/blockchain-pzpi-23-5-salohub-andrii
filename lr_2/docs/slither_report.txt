@@ -1,0 +1,40 @@
+INFO:Detectors:
+Detector: incorrect-equality
+AccessRequestManager.getRequest(uint256) (contracts/AccessRequestManager.sol#282-286) uses a dangerous strict equality:
+	- req.status == RequestStatus.NONE (contracts/AccessRequestManager.sol#284)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+Detector: unused-return
+AuditAndRestrictionOracle.unrestrictWithTOTP(uint256,address,uint64,bytes) (contracts/AuditAndRestrictionOracle.sol#164-199) ignores return value by (recovered,err,None) = ECDSA.tryRecover(ethSignedHash,signature) (contracts/AuditAndRestrictionOracle.sol#189)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+INFO:Detectors:
+Detector: timestamp
+AccessControlManager.checkAccess(address,bytes32) (contracts/AccessControlManager.sol#129-133) uses timestamp for comparisons
+	Dangerous comparisons:
+	- permission.isActive && block.timestamp < permission.expirationTimestamp (contracts/AccessControlManager.sol#132)
+AccessRequestManager.attachRecommendation(uint256,AccessRequestManager.Recommendation,uint16,bytes32,bytes32) (contracts/AccessRequestManager.sol#150-174) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > req.deadline (contracts/AccessRequestManager.sol#162)
+AccessRequestManager.approveRequest(uint256) (contracts/AccessRequestManager.sol#178-192) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > req.deadline (contracts/AccessRequestManager.sol#184)
+AccessRequestManager.rejectRequest(uint256,bytes32) (contracts/AccessRequestManager.sol#197-211) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > req.deadline (contracts/AccessRequestManager.sol#203)
+AccessRequestManager.expireRequest(uint256) (contracts/AccessRequestManager.sol#230-241) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp <= req.deadline (contracts/AccessRequestManager.sol#236)
+AccessRequestManager.getRequest(uint256) (contracts/AccessRequestManager.sol#282-286) uses timestamp for comparisons
+	Dangerous comparisons:
+	- req.status == RequestStatus.NONE (contracts/AccessRequestManager.sol#284)
+AuditAndRestrictionOracle.unrestrictWithTOTP(uint256,address,uint64,bytes) (contracts/AuditAndRestrictionOracle.sol#164-199) uses timestamp for comparisons
+	Dangerous comparisons:
+	- totpTimestamp + TOTP_PAST_WINDOW < block.timestamp || totpTimestamp > block.timestamp + TOTP_FUTURE_WINDOW (contracts/AuditAndRestrictionOracle.sol#177-178)
+AuditAndRestrictionOracle.anchorAuditBatch(bytes32,uint32,uint64,uint64) (contracts/AuditAndRestrictionOracle.sol#207-229) uses timestamp for comparisons
+	Dangerous comparisons:
+	- fromTimestamp > toTimestamp || toTimestamp > block.timestamp (contracts/AuditAndRestrictionOracle.sol#215)
+AuditAndRestrictionOracle.getIncident(uint256) (contracts/AuditAndRestrictionOracle.sol#285-289) uses timestamp for comparisons
+	Dangerous comparisons:
+	- record.user == address(0) (contracts/AuditAndRestrictionOracle.sol#287)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:. analyzed (21 contracts with 102 detectors), 11 result(s) found
