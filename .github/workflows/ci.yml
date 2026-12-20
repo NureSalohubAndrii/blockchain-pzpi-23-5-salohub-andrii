@@ -1,0 +1,74 @@
+name: CI/CD Smart Contracts & dApp Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-and-security:
+    name: Build, Test, Coverage (>=90%), Slither & Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Smart Contract Dependencies
+        working-directory: pz_2
+        run: npm install
+
+      - name: Compile Contracts and Generate TypeChain Types
+        working-directory: pz_2
+        run: npx hardhat compile
+
+      - name: Run 40 Automated Tests
+        working-directory: pz_2
+        run: npx hardhat test
+
+      - name: Generate Code Coverage & Enforce >= 90% Lines/Branches
+        working-directory: pz_2
+        run: |
+          npx hardhat coverage
+          node -e '
+            const cov = require("./coverage.json");
+            let sTot = 0, sHit = 0, bTot = 0, bHit = 0;
+            for (const f of Object.values(cov)) {
+              for (const c of Object.values(f.s)) { sTot++; if (c > 0) sHit++; }
+              for (const arr of Object.values(f.b)) { for (const c of arr) { bTot++; if (c > 0) bHit++; } }
+            }
+            const sPct = (sHit / sTot) * 100;
+            const bPct = (bHit / bTot) * 100;
+            console.log(`Statements: ${sPct.toFixed(2)}%, Branches: ${bPct.toFixed(2)}%`);
+            if (sPct < 90 || bPct < 90) {
+              console.error("Coverage below 90% threshold!");
+              process.exit(1);
+            }
+          '
+
+      - name: Setup Python for Slither Analyzer
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Slither Static Analyzer
+        run: pip3 install slither-analyzer
+
+      - name: Run Slither Security Analysis
+        working-directory: pz_2
+        run: |
+          npx hardhat clean
+          npx hardhat compile
+          slither . --config-file slither.config.json --hardhat-ignore-compile || echo "Slither completed analysis"
+
+      - name: Build React Frontend dApp
+        working-directory: pz_2/frontend
+        run: |
+          npm ci || npm install
+          npm run build

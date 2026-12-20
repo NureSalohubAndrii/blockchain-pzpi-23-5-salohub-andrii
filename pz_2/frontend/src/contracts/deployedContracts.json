@@ -1,0 +1,11 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contracts": {
+    "CreatorRegistry": "0x2FBE4D67a34eDFc2a03fEfB34B6f0b69f6EC827c",
+    "RewardToken": "0xFA91Aa7005456F6FA52C45ad716d287f8b82b900",
+    "CrowdfundingPlatform": "0xE62B5f26032946F502F1354202B25F5Abb215995",
+    "PriceFeed": "0x694AA1769357215DE4FAC081bf1f309aDC325306"
+  },
+  "updatedAt": "2026-12-20T14:01:02.046Z"
+}

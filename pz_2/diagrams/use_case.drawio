@@ -1,0 +1,123 @@
+<?xml version="1.0" ?>
+<mxfile host="app.diagrams.net" version="24.0.0" type="device">
+  <diagram id="crowdfund-usecase" name="Crowdfunding Use Case">
+    <mxGraphModel dx="1400" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="180" y="30" width="780" height="780" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="Децентралізована платформа краудфандингу" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="205" y="45" width="500" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="Рівень 1: Базові дії" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=2;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="190" y="80" width="230" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="Рівень 2: Розширення (&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=2;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="440" y="80" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="Рівень 3: Включення (&amp;lt;&amp;lt;include&amp;gt;&amp;gt;)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=2;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="700" y="80" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#CBD5E1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="115" as="sourcePoint"/>
+            <mxPoint x="430" y="790" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#CBD5E1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="115" as="sourcePoint"/>
+            <mxPoint x="690" y="790" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" value="Вкладник" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="430" width="38" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="Автор кампанії" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="270" width="38" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="Модератор" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="150" width="38" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="Адміністратор" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="670" width="38" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="" style="endArrow=block;endFill=0;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="10" target="9" parent="1"/>
+        <mxCell id="14" value="&amp;lt;&amp;lt;system&amp;gt;&amp;gt;&amp;#xa;MetaMask Wallet" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#000000;strokeWidth=1.5;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="380" width="38" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="&amp;lt;&amp;lt;system&amp;gt;&amp;gt;&amp;#xa;Оракул Chainlink" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F8FAFC;strokeColor=#000000;strokeWidth=1.5;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="580" width="38" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="Верифікація автора" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="205" y="140" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="Подання заявки автора" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="205" y="210" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="Створення збору" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="205" y="280" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="Внесення внеску в ETH" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="205" y="360" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="Виведення коштів автором" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="205" y="440" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="Повернення внеску вкладником" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="205" y="520" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="Перегляд каталогу зборів" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="205" y="600" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="Аварійна зупинка платформи" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="205" y="680" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="Блокування підозрілого автора" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="140" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="Конвертація мети у USD" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="280" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="Пагінація списку зборів" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="600" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="Карбування токенів CRT" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="360" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="Підпис транзакції гаманцем" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="440" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="Перевірка настання дедлайну" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="520" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="Отримання курсу ETH/USD" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="590" width="200" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="11" target="16" parent="1"/>
+        <mxCell id="32" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="9" target="17" parent="1"/>
+        <mxCell id="33" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="10" target="18" parent="1"/>
+        <mxCell id="34" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="9" target="19" parent="1"/>
+        <mxCell id="35" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="10" target="20" parent="1"/>
+        <mxCell id="36" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="9" target="21" parent="1"/>
+        <mxCell id="37" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="9" target="22" parent="1"/>
+        <mxCell id="38" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="12" target="23" parent="1"/>
+        <mxCell id="39" value="&amp;amp;lt;&amp;amp;lt;extend&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="24" target="16" parent="1"/>
+        <mxCell id="40" value="&amp;amp;lt;&amp;amp;lt;extend&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="25" target="18" parent="1"/>
+        <mxCell id="41" value="&amp;amp;lt;&amp;amp;lt;extend&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="26" target="22" parent="1"/>
+        <mxCell id="42" value="&amp;amp;lt;&amp;amp;lt;include&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="19" target="27" parent="1"/>
+        <mxCell id="43" value="&amp;amp;lt;&amp;amp;lt;include&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="19" target="28" parent="1"/>
+        <mxCell id="44" value="&amp;amp;lt;&amp;amp;lt;include&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="18" target="28" parent="1"/>
+        <mxCell id="45" value="&amp;amp;lt;&amp;amp;lt;include&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="20" target="29" parent="1"/>
+        <mxCell id="46" value="&amp;amp;lt;&amp;amp;lt;include&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="20" target="28" parent="1"/>
+        <mxCell id="47" value="&amp;amp;lt;&amp;amp;lt;include&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="21" target="29" parent="1"/>
+        <mxCell id="48" value="&amp;amp;lt;&amp;amp;lt;include&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="21" target="28" parent="1"/>
+        <mxCell id="49" value="&amp;amp;lt;&amp;amp;lt;include&amp;amp;gt;&amp;amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.2;strokeColor=#000000;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="25" target="30" parent="1"/>
+        <mxCell id="50" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="28" target="14" parent="1"/>
+        <mxCell id="51" value="" style="endArrow=none;html=1;strokeWidth=1.3;strokeColor=#000000;" edge="1" source="30" target="15" parent="1"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

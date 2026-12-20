@@ -1,0 +1,6 @@
+{
+  "filter_paths": "node_modules|contracts/mocks",
+  "exclude_low": false,
+  "exclude_informational": false,
+  "legacy_ast": false
+}

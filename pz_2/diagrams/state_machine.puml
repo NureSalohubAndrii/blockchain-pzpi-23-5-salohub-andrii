@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam state {
+  BackgroundColor #F0F9FF
+  BorderColor #0284C7
+  BorderThickness 1.3
+  FontColor #0F172A
+  ArrowColor #475569
+  StartColor #0F172A
+  EndColor #0F172A
+}
+
+[*] --> Created : Ініціалізація кампанії
+Created --> Active : createCampaign()
+
+Active --> Active : contribute() [до дедлайну]
+
+Active --> Successful : Дедлайн настав && зібрано >= goal
+Active --> Failed : Дедлайн настав && зібрано < goal
+
+Successful --> Claimed : claimFunds() [автор забирає кошти]
+Failed --> Refunding : claimRefund() [вкладники повертають внески]
+
+Claimed --> [*]
+Refunding --> [*] : Коли всі внески повернуто
+@enduml
