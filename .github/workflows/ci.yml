@@ -22,7 +22,7 @@ jobs:
 
       - name: Install Smart Contract Dependencies
         working-directory: pz_2
-        run: npm install
+        run: rm -rf node_modules package-lock.json && npm install
 
       - name: Compile Contracts and Generate TypeChain Types
         working-directory: pz_2
@@ -70,5 +70,5 @@ jobs:
       - name: Build React Frontend dApp
         working-directory: pz_2/frontend
         run: |
-          npm ci || npm install
+          rm -rf node_modules package-lock.json && npm install
           npm run build

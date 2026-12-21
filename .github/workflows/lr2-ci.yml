@@ -22,7 +22,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: lr_2
-        run: npm ci || npm install
+        run: rm -rf node_modules package-lock.json && npm install
 
       - name: Compile contracts
         working-directory: lr_2
