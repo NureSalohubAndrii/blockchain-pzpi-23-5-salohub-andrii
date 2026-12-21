@@ -10,7 +10,7 @@ actor "Працівник" as Emp
 participant "React UI" as UI
 participant "ARM.sol\n(Заявки)" as ARM
 participant "Оракул\n(Node.js)" as Oracle
-participant "CatBoost\n(ONNX)" as ML
+participant "HistGB\n(ONNX)" as ML
 database "PostgreSQL\n(Off-chain)" as DB
 actor "Власник\nресурсу" as Owner
 participant "ACM.sol\n(Права)" as ACM
@@ -19,7 +19,7 @@ Emp -> UI: Запит доступу (ресурс, строк)
 UI -> ARM: submitRequest(resId, duration)
 activate ARM
 ARM -> ARM: Заявка створена [PENDING]
-ARM -->> Oracle: Event AccessRequested(reqId)
+ARM -->> Oracle: Event RequestSubmitted(reqId)
 deactivate ARM
 
 activate Oracle

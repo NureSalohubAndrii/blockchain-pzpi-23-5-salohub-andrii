@@ -19,9 +19,11 @@ node "2. Сервер безпеки та оракула (Ubuntu Linux 24.04 LTS
     node "Контейнер Oracle Daemon (Node.js 20)" as OracleContainer {
       component "Viem Client (WS + RPC)" as ViemClient
       component "ONNX Runtime Engine" as ONNXEngine
-      component "TOTP 2FA Service" as TOTPService
-      file "catboost_access.onnx" as ONNXModel
+      file "access_model.onnx" as ONNXModel
       ONNXEngine ..> ONNXModel : завантаження
+    }
+    node "Ізольований контейнер 2FA (окремий ключ)" as TOTPContainer {
+      component "TOTP 2FA Verifier (RFC 6238)" as TOTPService
     }
     node "Контейнер СУБД (PostgreSQL 16)" as DBContainer {
       database "Логи сесій та GDPR профілі" as DB

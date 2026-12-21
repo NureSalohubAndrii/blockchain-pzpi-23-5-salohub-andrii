@@ -50,7 +50,7 @@ UC_Submit ..> UC_Record : <<include>>
 Owner -- UC_Review
 UC_Review <.. UC_Reject : <<extend>>
 UC_Review ..> UC_MLRec : <<include>>
-UC_Review ..> UC_Grant : <<include>>
+UC_Review <.. UC_Grant : <<extend>>
 UC_MLRec -right- AIOracle
 
 ' Зв'язки адміністратора та сервісу 2FA (чиста пряма лінія внизу праворуч!)

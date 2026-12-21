@@ -16,9 +16,10 @@ package "2. Позаланцюговий рівень (Off-Chain Services)" as O
   package "Сервіс-оракул (Node.js / TypeScript)" as OracleBox {
     [Oracle Daemon Service] as OracleDaemon
     [ONNX Runtime Engine] as ONNXEngine
-    [TOTP 2FA Service] as TOTPAuth
-    OracleDaemon --> ONNXEngine : CatBoost (.onnx)
-    OracleDaemon --> TOTPAuth : RFC 6238
+    OracleDaemon --> ONNXEngine : HistGB + iForest (.onnx)
+  }
+  package "Ізольований сервіс 2FA" as TOTPBox {
+    [TOTP 2FA Verifier (RFC 6238)] as TOTPAuth
   }
   database "PostgreSQL 16" as OffChainDB {
     [Телеметрія сесій]
@@ -43,7 +44,7 @@ ReactApp --> OracleDaemon : HTTPS (REST API)
 MetaMask --> ARM : submitRequest(), approveRequest()
 MetaMask --> ACM : checkAccess()
 
-OracleDaemon --> ARM : WebSocket: AccessRequested
+OracleDaemon --> ARM : WebSocket: RequestSubmitted
 OracleDaemon --> ARM : tx: attachRecommendation()
-OracleDaemon --> ARO : tx: restrictUser()
+OracleDaemon --> ARO : tx: restrictUser(), anchorAuditBatch()
 @enduml

@@ -39,8 +39,9 @@ class AuditRecord <<struct>> {
   + incidentId: uint256
   + user: address
   + timestamp: uint256
-  + reason: string
+  + reasonCode: uint8
   + evidenceHash: bytes32
+  + resolved: bool
 }
 
 class AccessControlManager {
@@ -53,17 +54,17 @@ class AccessControlManager {
   --
   + grantAccess(user: address, resId: bytes32, duration: uint256): void
   + revokeAccess(user: address, resId: bytes32): void
-  + setRestrictedStatus(user: address, restricted: bool, reason: string): void
+  + setRestrictedStatus(user: address, restricted: bool, reasonCode: uint8): void
   + checkAccess(user: address, resId: bytes32): bool
   + isRestricted(user: address): bool
   --
   <<event>> + AccessGranted(user, resId, expiration)
   <<event>> + AccessRevoked(user, resId)
-  <<event>> + UserRestricted(user, reason)
+  <<event>> + UserRestricted(user, reasonCode)
   --
-  <<error>> + NotOwner()
+  <<error>> + NotAdmin()
   <<error>> + UserIsRestricted(user)
-  <<error>> + PermissionExpired(user, resId)
+  <<error>> + PermissionNotFound(user, resId)
 }
 
 class AccessRequestManager {
@@ -78,12 +79,13 @@ class AccessRequestManager {
   + submitRequest(resId: bytes32, duration: uint256): uint256
   + attachRecommendation(reqId: uint256, rec: uint8, score: uint16, hash: bytes32): void
   + approveRequest(reqId: uint256): void
-  + rejectRequest(reqId: uint256, reason: string): void
+  + rejectRequest(reqId: uint256, reasonHash: bytes32): void
   + getRequest(reqId: uint256): Request
   --
   <<event>> + RequestSubmitted(reqId, applicant, resId)
   <<event>> + RecommendationAttached(reqId, rec, score)
   <<event>> + RequestApproved(reqId, approver)
+  <<event>> + RequestRejected(reqId, reasonHash)
   --
   <<error>> + NotOracle()
   <<error>> + NotResourceOwner()
@@ -91,21 +93,24 @@ class AccessRequestManager {
 }
 
 class AuditAndRestrictionOracle {
-  - auditTrail: AuditRecord[]
+  - incidents: mapping(uint256 => AuditRecord)
+  - auditBatchRoots: mapping(uint256 => bytes32)
   - usedTOTPProofs: mapping(bytes32 => bool)
   - oracleSigner: address
+  - totpVerifierSigner: address
   - acm: AccessControlManager
   --
-  <<modifier>> + onlyAdmin()
+  <<modifier>> + onlySecurityAdmin()
   <<modifier>> + onlyOracle()
   --
-  + restrictUser(user: address, reason: string, evidenceHash: bytes32): uint256
-  + unrestrictWithTOTP(user: address, totpTime: uint256, signature: bytes): void
-  + logAccessAttempt(user: address, resId: bytes32, granted: bool, sessionHash: bytes32): void
+  + restrictUser(user: address, reasonCode: uint8, evidenceHash: bytes32): uint256
+  + unrestrictWithTOTP(incidentId: uint256, user: address, totpTime: uint256, signature: bytes): void
+  + anchorAuditBatch(merkleRoot: bytes32, count: uint32, fromTs: uint64, toTs: uint64): uint256
   + getIncident(incidentId: uint256): AuditRecord
   --
-  <<event>> + AnomalyDetectedAndRestricted(incidentId, user, reason)
+  <<event>> + AnomalyDetectedAndRestricted(incidentId, user, reasonCode, hash)
   <<event>> + UserUnrestrictedByAdmin(incidentId, user, admin)
+  <<event>> + AuditBatchAnchored(batchId, merkleRoot, count)
   --
   <<error>> + NotSecurityAdmin()
   <<error>> + InvalidTOTPProof()

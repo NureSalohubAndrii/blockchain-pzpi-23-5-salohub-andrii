@@ -23,10 +23,10 @@ activate iForest
 iForest --> Oracle: Anomaly Detected! (score = 0.89 > 0.75)
 deactivate iForest
 
-Oracle -> ARO: restrictUser(user, "Нічна аномалія", hash)
+Oracle -> ARO: restrictUser(user, reasonCode, hash)
 activate ARO
-ARO -> ARO: auditTrail.push(Incident #42)
-ARO -> ACM: setRestrictedStatus(user, true, reason)
+ARO -> ARO: incidents[id] = Incident #42
+ARO -> ACM: setRestrictedStatus(user, true, reasonCode)
 activate ACM
 ACM -> ACM: restrictedUsers[user] = true
 ACM -->> ARO: OK
@@ -41,10 +41,10 @@ activate TOTP
 TOTP --> Admin: {timestamp, cryptographicProofSignature}
 deactivate TOTP
 
-Admin -> ARO: unrestrictWithTOTP(user, timestamp, proofSignature)
+Admin -> ARO: unrestrictWithTOTP(42, user, timestamp, proofSignature)
 activate ARO
-ARO -> ARO: require(!usedTOTPProofs) & ecrecover()
-ARO -> ACM: setRestrictedStatus(user, false, "Знято адміном")
+ARO -> ARO: require(!usedTOTPProofs) & ecrecover(totpSigner)
+ARO -> ACM: setRestrictedStatus(user, false, 0)
 activate ACM
 ACM -> ACM: restrictedUsers[user] = false
 ACM -->> ARO: OK
