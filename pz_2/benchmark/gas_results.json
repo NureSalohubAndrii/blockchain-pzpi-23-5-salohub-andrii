@@ -1,0 +1,32 @@
+{
+  "CrowdfundingPlatformUnoptimized": {
+    "deploy": 1599180,
+    "createCampaign (перша)": 154489,
+    "createCampaign (наступна)": 137389,
+    "contribute (перший внесок)": 130576,
+    "contribute (повторний внесок)": 62188,
+    "claimFunds": 88317,
+    "claimRefund (перше повернення)": 66238,
+    "claimRefund (наступне)": 46102
+  },
+  "CrowdfundingPlatformPackedOnly": {
+    "deploy": 1613729,
+    "createCampaign (перша)": 128325,
+    "createCampaign (наступна)": 111225,
+    "contribute (перший внесок)": 128593,
+    "contribute (повторний внесок)": 60205,
+    "claimFunds": 45021,
+    "claimRefund (перше повернення)": 45163,
+    "claimRefund (наступне)": 42130
+  },
+  "CrowdfundingPlatform": {
+    "deploy": 1452813,
+    "createCampaign (перша)": 128157,
+    "createCampaign (наступна)": 111057,
+    "contribute (перший внесок)": 128593,
+    "contribute (повторний внесок)": 60205,
+    "claimFunds": 45021,
+    "claimRefund (перше повернення)": 45163,
+    "claimRefund (наступне)": 42130
+  }
+}

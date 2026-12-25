@@ -19,7 +19,8 @@
 - `scripts/deploy.ts` — скрипт розгортання для `localhost` і `sepolia` (оновлює `frontend/src/contracts/deployedContracts.json`).
 - `test/` — 40 автоматичних тестів.
 - `frontend/` — вебінтерфейс dApp.
-- `diagrams/` — UML 2.5 Use Case (`use_case.drawio`, `use_case.png`) та діаграма станів (`state_machine.puml`, `state_machine.png`).
+- `diagrams/` — діаграми у форматах `.drawio` і `.png`: прецеденти, взаємодія контрактів, стани кампанії, атака на вразливу та захищену функції.
+- `benchmark/`, `hardhat.benchmark.config.ts` — порівняння витрат газу до і після оптимізації.
 
 ## Швидкий старт
 
