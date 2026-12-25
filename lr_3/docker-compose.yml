@@ -1,0 +1,68 @@
+services:
+  hardhat:
+    build:
+      context: .
+      dockerfile: blockchain/Dockerfile
+    ports:
+      - "8545:8545"
+    volumes:
+      - shared_deployments:/app/blockchain/deployments
+      - shared_artifacts:/app/blockchain/artifacts
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env
+    environment:
+      RPC_URL: http://hardhat:8545
+      PUBLIC_RPC_URL: http://127.0.0.1:8545
+      DEPLOYMENT_PATH: /app/blockchain/deployments/localhost.json
+      OFFCHAIN_DATA_DIR: /app/offchain_data
+      ORACLE_STATE_DIR: /app/oracle_state
+    ports:
+      - "8000:8000"
+    volumes:
+      - shared_deployments:/app/blockchain/deployments:ro
+      - shared_artifacts:/app/blockchain/artifacts:ro
+      - shared_offchain:/app/offchain_data
+      - shared_oracle_state:/app/oracle_state
+    depends_on:
+      - hardhat
+
+  oracle:
+    build:
+      context: .
+      dockerfile: oracle/Dockerfile
+    env_file:
+      - .env
+    environment:
+      RPC_URL: http://hardhat:8545
+      DEPLOYMENT_PATH: /app/blockchain/deployments/localhost.json
+      OFFCHAIN_DATA_DIR: /app/offchain_data
+      ORACLE_STATE_DIR: /app/oracle_state
+    volumes:
+      - shared_deployments:/app/blockchain/deployments:ro
+      - shared_artifacts:/app/blockchain/artifacts:ro
+      - shared_offchain:/app/offchain_data
+      - shared_oracle_state:/app/oracle_state
+    depends_on:
+      - hardhat
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      VITE_API_URL: http://127.0.0.1:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  shared_deployments:
+  shared_artifacts:
+  shared_offchain:
+  shared_oracle_state:

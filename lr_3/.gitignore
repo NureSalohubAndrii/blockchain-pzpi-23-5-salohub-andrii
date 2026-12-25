@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+offchain_data/
+oracle/state/
+blockchain/node_modules/
+blockchain/cache/
+blockchain/artifacts/
+blockchain/deployments/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+backend/node_modules/
+blockchain/typechain-types/

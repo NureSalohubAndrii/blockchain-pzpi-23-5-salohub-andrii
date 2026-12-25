@@ -1,0 +1,22 @@
+{
+  "name": "lr_3_blockchain",
+  "version": "1.0.0",
+  "scripts": {
+    "compile": "HARDHAT_DISABLE_TELEMETRY_PROMPT=true hardhat compile",
+    "test": "HARDHAT_DISABLE_TELEMETRY_PROMPT=true hardhat test",
+    "node": "HARDHAT_DISABLE_TELEMETRY_PROMPT=true hardhat node --hostname 0.0.0.0 --port 8545",
+    "deploy:local": "HARDHAT_DISABLE_TELEMETRY_PROMPT=true hardhat run scripts/deploy.ts --network localhost"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/node": "^20.12.7",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.11.1",
+    "hardhat": "^2.22.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}

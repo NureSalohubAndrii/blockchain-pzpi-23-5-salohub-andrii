@@ -1,0 +1,17 @@
+family,params,val_roc_auc,val_pr_auc_risk,val_f1_macro,val_threshold,train_time_sec,C,n_estimators,max_depth,min_samples_leaf,max_iter,learning_rate,max_leaf_nodes,l2_regularization,hidden_layer_sizes,alpha,learning_rate_init
+LogisticRegression,"{""C"": 0.1}",0.6625,0.1309,0.569,0.19,0.04,0.1,,,,,,,,,,
+LogisticRegression,"{""C"": 1.0}",0.6624,0.1309,0.5688,0.19,0.036,1.0,,,,,,,,,,
+LogisticRegression,"{""C"": 5.0}",0.6624,0.1309,0.5688,0.19,0.035,5.0,,,,,,,,,,
+RandomForest,"{""n_estimators"": 100, ""max_depth"": 10, ""min_samples_leaf"": 5}",0.6832,0.1454,0.5772,0.44,1.257,,100.0,10.0,5.0,,,,,,,
+RandomForest,"{""n_estimators"": 150, ""max_depth"": 14, ""min_samples_leaf"": 4}",0.6742,0.1396,0.5713,0.61,2.137,,150.0,14.0,4.0,,,,,,,
+RandomForest,"{""n_estimators"": 200, ""max_depth"": 18, ""min_samples_leaf"": 2}",0.6714,0.1395,0.5777,0.73,2.768,,200.0,18.0,2.0,,,,,,,
+HistGradientBoosting,"{""max_iter"": 100, ""learning_rate"": 0.03, ""max_leaf_nodes"": 15, ""l2_regularization"": 1.0}",0.6868,0.1355,0.5755,0.38,1.262,,,,,100.0,0.03,15.0,1.0,,,
+HistGradientBoosting,"{""max_iter"": 200, ""learning_rate"": 0.03, ""max_leaf_nodes"": 31, ""l2_regularization"": 1.0}",0.6786,0.1373,0.5672,0.46,1.803,,,,,200.0,0.03,31.0,1.0,,,
+HistGradientBoosting,"{""max_iter"": 100, ""learning_rate"": 0.06, ""max_leaf_nodes"": 15, ""l2_regularization"": 0.5}",0.6747,0.1346,0.5893,0.37,1.245,,,,,100.0,0.06,15.0,0.5,,,
+HistGradientBoosting,"{""max_iter"": 200, ""learning_rate"": 0.06, ""max_leaf_nodes"": 31, ""l2_regularization"": 1.0}",0.6715,0.1376,0.5697,0.32,1.345,,,,,200.0,0.06,31.0,1.0,,,
+HistGradientBoosting,"{""max_iter"": 300, ""learning_rate"": 0.06, ""max_leaf_nodes"": 63, ""l2_regularization"": 2.0}",0.6801,0.1321,0.5653,0.4,1.394,,,,,300.0,0.06,63.0,2.0,,,
+HistGradientBoosting,"{""max_iter"": 200, ""learning_rate"": 0.1, ""max_leaf_nodes"": 31, ""l2_regularization"": 1.0}",0.6787,0.1443,0.5657,0.34,1.275,,,,,200.0,0.1,31.0,1.0,,,
+HistGradientBoosting,"{""max_iter"": 300, ""learning_rate"": 0.1, ""max_leaf_nodes"": 63, ""l2_regularization"": 2.0}",0.6754,0.1382,0.5682,0.43,1.284,,,,,300.0,0.1,63.0,2.0,,,
+MLP,"{""hidden_layer_sizes"": [64, 32], ""alpha"": 0.001, ""learning_rate_init"": 0.001, ""max_iter"": 35}",0.6219,0.1104,0.5463,0.4,1.85,,,,,35.0,,,,"(64, 32)",0.001,0.001
+MLP,"{""hidden_layer_sizes"": [128, 64, 32], ""alpha"": 0.001, ""learning_rate_init"": 0.001, ""max_iter"": 40}",0.6284,0.1216,0.5639,0.58,2.639,,,,,40.0,,,,"(128, 64, 32)",0.001,0.001
+MLP,"{""hidden_layer_sizes"": [128, 64, 32], ""alpha"": 0.01, ""learning_rate_init"": 0.002, ""max_iter"": 40}",0.6382,0.1414,0.5829,0.78,2.793,,,,,40.0,,,,"(128, 64, 32)",0.01,0.002

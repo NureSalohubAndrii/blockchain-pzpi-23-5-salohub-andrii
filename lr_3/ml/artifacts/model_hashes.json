@@ -1,0 +1,14 @@
+{
+  "access_model": {
+    "file": "access_model.onnx",
+    "size_bytes": 106738,
+    "sha256": "0x3d6fe3cfa45147165dbde5febb5eda0054130a32b6e95cfdd74dbe8d382ef990",
+    "keccak256": "0x4750dfdd719492f05f934b10bc5f907fb67c9f37a50d73d8d87259f502f6b908"
+  },
+  "anomaly_model": {
+    "file": "anomaly_model.onnx",
+    "size_bytes": 719494,
+    "sha256": "0x7a313a3313b3fd127d8b615ae62d4eb3c9200783d455405588aafa2700699c67",
+    "keccak256": "0xdfa5bae6360968b75d81cbfc10112e544ff3f14b2f40707136832f82d14389a8"
+  }
+}

@@ -1,0 +1,17 @@
+.git
+.DS_Store
+.venv
+*.docx
+offchain_data
+oracle/state
+**/node_modules
+**/__pycache__
+**/*.pyc
+frontend/dist
+blockchain/artifacts
+blockchain/cache
+blockchain/typechain-types
+ml/data
+ml/plots
+ml/artifacts/*.joblib
+ml/artifacts/*.csv
