@@ -3,7 +3,7 @@
 
 **Дисципліна:** Технологія блокчейн та машинне навчання (ТБЧ), 4-й курс  
 **Студент:** Салогуб Андрій Сергійович, група ПЗПІ-23-5  
-**Стек:** Solidity 0.8.24 (EVM Cancun), Hardhat 2.22, OpenZeppelin Contracts v5, TypeScript, Ethers v6, Slither
+**Стек:** Solidity 0.8.24 (EVM Cancun), Hardhat 2.30, OpenZeppelin Contracts 5.6, TypeScript, ethers 6, SQLite, Slither 0.11.6. Потрібен Node.js 22.13 або новіший
 
 ---
 
@@ -11,12 +11,16 @@
 
 | Як було в проєкті (ЛР 1) | Як стало в реалізації (ЛР 2) | Чому змінено |
 |---|---|---|
-| `attachRecommendation` та `restrictUser` приймали лише `evidenceHash` | Додано `bytes32 modelVersion` та `bytes32 inputDataHash` (+ `uint16 anomalyScore` у `restrictUser`) | Гарантує відтворюваність і аудит ML-рішень: можна довести, яка версія моделі та на яких даних ухвалила вердикт |
-| `RequestStatus` мав 4 стани без дедлайну (`PENDING`, `RECOMMENDED`, `APPROVED`, `REJECTED`) | Додано `deadline` та стани `NONE`, `EXPIRED`, `CANCELLED` із функціями `expireRequest()` і `cancelRequest()` | Унеможливлює нескінченне «зависання» заявок і реалізує суворий скінченний автомат (FSM) із контролем дедлайнів |
-| Кастомні модифікатори доступу (`onlyAdmin`, `onlyOracle`) | OpenZeppelin `AccessControl` + `Pausable` на всіх 3 контрактах | Стандартна рольова модель (`DEFAULT_ADMIN_ROLE`, `ORACLE_ROLE`, `SECURITY_ADMIN_ROLE`, внутрішні ролі) та аварійна зупинка |
-| Не було процедури ротації оракула | Додано `replaceOracle(address)` і `replaceTotpSigner(address)` | Атомарна заміна ключа при компрометації або плановій ротації |
-| Неупаковані `uint256` поля та `string` причини | Ущільнені структури (`uint64`, `uint32`, `uint16`, `uint8`, `bool`), `bytes32` замість `string`, `immutable` посилання | Зменшення витрат газу на 32–40% і дотримання GDPR (жодних PII чи відкритих рядків on-chain) |
-| У `AuditAndRestrictionOracle` зберігався лише `mapping(uint256 => bytes32)` для батчів | Упакована структура `AuditBatch` + публічна `view`-функція `verifyAuditLeaf()` | Дозволяє криптографічно перевіряти Merkle-докази аудит-логів безпосередньо в контракті |
+| `attachRecommendation` і `restrictUser` приймали один `evidenceHash`, у який входила і версія моделі | Окремі `modelVersion` та `inputDataHash`, у `restrictUser` також `anomalyScore` | Версію моделі видно прямо в контракті |
+| Чотири статуси заявки без дедлайну | Дедлайн, статуси `EXPIRED` і `CANCELLED`, функції `expireRequest()` і `cancelRequest()` | Заявка не чекає рішення нескінченно |
+| Власні модифікатори `onlyAdmin`, `onlyOracle` | OpenZeppelin `AccessControl` і `Pausable` | Перевірений код і готова аварійна зупинка |
+| Адресу оракула не можна було змінити | `replaceOracle()` і `replaceTotpSigner()` | Заміна викраденого ключа без повторного розгортання |
+| Поля `uint256` у структурах | `uint64`, `uint16`, `uint8`, `bool`, упаковані в один слот | Менші витрати газу |
+| Для пакета логів зберігався лише корінь Меркла | Структура `AuditBatch` і функція `verifyAuditLeaf()` | Запис журналу можна перевірити в контракті |
+| Повторний підпис відхиляється помилкою `ProofAlreadyUsed` | Спрацьовує `IncidentAlreadyResolved` | Закритий інцидент відхиляється раніше за перевірку підпису |
+| PostgreSQL | SQLite (`offchain/data/offchain.db`) | Для скриптів не потрібен окремий сервер |
+| Viem | ethers 6 | Входить до набору Hardhat |
+| Адміністратор – мультипідпис | Звичайний гаманець | Достатньо для тестової мережі |
 
 ---
 
@@ -31,7 +35,7 @@ lr_2/
 │   ├── AuditAndRestrictionOracle.sol     # Аномалії, 2FA TOTP ECDSA, Merkle-якоріння аудиту
 │   └── benchmarks/AccessRequestManagerUnoptimized.sol
 ├── offchain/
-│   ├── storage.ts                        # Позаланцюгове сховище файлів + перевірка цілісності
+│   ├── storage.ts                        # База SQLite, сіль, вивантаження у файл, перевірка цілісності
 │   ├── merkle.ts                         # Побудова дерева Меркла та доказів
 │   └── totp.ts                           # Формування ECDSA-доказів 2FA TOTP
 ├── scripts/
@@ -47,14 +51,17 @@ lr_2/
 │   ├── AccessRequestManager.test.ts
 │   ├── AuditAndRestrictionOracle.test.ts
 │   └── Integration.test.ts
+├── diagrams/                             # Діаграми класів і станів (.drawio, .png)
 ├── docs/
 │   ├── gas_metrics.json
 │   ├── gas_by_function.png
 │   ├── gas_optimization.png
 │   ├── l1_vs_l2_cost.png
 │   └── slither_report.txt
-└── .github/workflows/ci.yml              # CI: compile + test + coverage + Slither
+└── deployments/sepolia.json              # Адреси контрактів у Sepolia
 ```
+
+Автоматична перевірка (компіляція, тести, покриття, Slither) описана у файлі `.github/workflows/lr2-ci.yml` в корені репозиторію.
 
 ---
 
@@ -119,31 +126,34 @@ npm run scenario:sepolia
   - Branches: **99.54%**
   - Functions: **100%**
   - Lines: **100%**
-- **Статичний аналіз (Slither 0.11.6):** 0 Critical / 0 High / 0 Reentrancy / 0 Access Control вразливостей; зафіксовано 2 Medium (хибнопозитивні: `incorrect-equality` на enum `RequestStatus.NONE`, `unused-return` для 3-го діагностичного параметра `ECDSA.tryRecover`) та 9 Low (`timestamp`, прийнятний ризик) — повний лог у `docs/slither_report.txt`.
+- **Статичний аналіз (Slither 0.11.6):** зауважень високого рівня немає, 2 середнього (`incorrect-equality`, `unused-return`, обидва хибні) і 9 низького (`timestamp`). Повний звіт: `docs/slither_report.txt`.
+
+> У Sepolia всі ролі належать одному гаманцю. Розподіл ролей перевірено в тестах і локальному сценарії, де кожну роль виконує окремий обліковий запис.
 
 ---
 
-## 5. Газ, оптимізації та порівняння L1 vs L2
+## 5. Газ, оптимізації та вартість
 
-### Оптимізації (до і після)
-| Операція | До оптимізації (gas) | Після оптимізації (gas) | Економія (gas) | Економія (%) |
+`AccessRequestManagerUnoptimized` має ту саму логіку, перевірки й події, що й основний контракт, але без упакування полів, з `string` замість `bytes32` та без `immutable`.
+
+| Функція | До | Після | Економія | Економія, % |
 |---|---:|---:|---:|---:|
-| `submitRequest` (Struct Packing + `uint64` + `unchecked`) | 221 962 | 132 258 | 89 704 | **-40.41%** |
-| `attachRecommendation` (Packed slot + `bytes32` vs `string`) | 121 847 | 82 141 | 39 706 | **-32.59%** |
-| `approveRequest` (`immutable` ACM + Custom Errors) | 76 319 | 73 924 | 2 395 | **-3.14%** |
+| `submitRequest` | 204 808 | 132 258 | 72 550 | 35,4 |
+| `attachRecommendation` | 127 079 | 82 141 | 44 938 | 35,4 |
+| `approveRequest` | 78 104 | 73 924 | 4 180 | 5,4 |
 
-### Вартість головного сценарію (`613 733 gas`, ETH = $3 000)
-| Мережа | Ціна газу (gwei) | Вартість (ETH/POL) | Вартість (USD) |
+Вартість головного сценарію (613 733 газу) за цінами на 23.12.2026: 1 ETH = $1 520, 1 POL = $0,06. Для Arbitrum і Base не враховано плату за публікацію даних в Ethereum.
+
+| Мережа | Ціна газу, гвей | Вартість у токені | Вартість, доларів |
 |---|---:|---:|---:|
-| Ethereum L1 (Normal) | 5.00 | 0.003069 ETH | **$9.2060** |
-| Ethereum L1 (High) | 30.00 | 0.018412 ETH | **$55.2360** |
-| Arbitrum One | 0.05 | 0.000031 ETH | **$0.0921** |
-| Optimism | 0.02 | 0.000012 ETH | **$0.0368** |
-| Base | 0.01 | 0.000006 ETH | **$0.0184** |
-| Polygon PoS (POL @ $0.50) | 30.00 | 0.018412 POL | **$0.0092** |
+| Ethereum, звичайна ціна | 1 | 0,0006137 ETH | 0,93 |
+| Ethereum, підвищена ціна | 8 | 0,0049099 ETH | 7,46 |
+| Arbitrum One | 0,02 | 0,0000123 ETH | 0,019 |
+| Base | 0,005 | 0,0000031 ETH | 0,005 |
+| Polygon PoS | 272 | 0,1669354 POL | 0,010 |
 
 ---
 
-## 6. Виконані додаткові завдання
-1. **Порівняння вартості з мережами другого рівня (Arbitrum, Optimism, Base, Polygon)** із розрахунком у `scripts/gas-benchmark.ts` та графіком `docs/l1_vs_l2_cost.png`.
-2. **Автоматичний запуск тестів, покриття та статичного аналізу Slither на кожен коміт** (`.github/workflows/ci.yml`).
+## 6. Додаткові завдання
+1. Порівняння вартості з Arbitrum One, Base і Polygon PoS: `scripts/gas-benchmark.ts`, графік `docs/l1_vs_l2_cost.png`.
+2. Автоматичний запуск тестів, покриття і Slither після кожного надсилання змін: `.github/workflows/lr2-ci.yml`.

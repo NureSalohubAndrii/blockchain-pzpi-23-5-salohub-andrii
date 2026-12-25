@@ -29,7 +29,7 @@ async function main(): Promise<void> {
   console.log(`    Matches on-chain: ${authenticCheck.valid}`);
 
   const tamperedPath = `${anomaly.stored.filePath}.tampered.json`;
-  const tamperedContent = anomaly.stored.raw.replace("148", "5");
+  const tamperedContent = anomaly.stored.raw.replace('"requestsPerMinute": 148', '"requestsPerMinute": 5');
   fs.writeFileSync(tamperedPath, tamperedContent, "utf8");
 
   const tamperedCheck = verifyIntegrity(tamperedPath, onChainIncident.inputDataHash);

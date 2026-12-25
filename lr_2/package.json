@@ -19,6 +19,9 @@
   },
   "author": "Салогуб А. С. (ПЗПІ-23-5)",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
   "dependencies": {
     "@openzeppelin/contracts": "^5.0.2"
   },

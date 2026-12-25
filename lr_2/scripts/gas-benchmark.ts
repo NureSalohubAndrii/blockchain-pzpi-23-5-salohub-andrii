@@ -204,6 +204,35 @@ async function main(): Promise<void> {
     gasUsed: await gasOf(acm.connect(admin).unpause()),
   });
 
+  for (const [name, contract] of [["AccessRequestManager", arm], ["AuditAndRestrictionOracle", auditOracle]] as const) {
+    functions.push({ contract: name, functionName: "pause", gasUsed: await gasOf(contract.connect(admin).pause()) });
+    functions.push({ contract: name, functionName: "unpause", gasUsed: await gasOf(contract.connect(admin).unpause()) });
+  }
+
+  // grantAccess і setRestrictedStatus викликають лише контракти, тому тут роль тимчасово отримує тестовий акаунт
+  const directAcm = await ACM.deploy(admin.address);
+  functions.push({
+    contract: "AccessControlManager",
+    functionName: "grantRole",
+    gasUsed: await gasOf(directAcm.connect(admin).grantRole(await directAcm.REQUEST_MANAGER_ROLE(), admin.address)),
+  });
+  await directAcm.connect(admin).grantRole(await directAcm.ORACLE_CONTRACT_ROLE(), admin.address);
+  functions.push({
+    contract: "AccessControlManager",
+    functionName: "grantAccess",
+    gasUsed: await gasOf(directAcm.connect(admin).grantAccess(employee.address, resourceId, 7 * 86400)),
+  });
+  functions.push({
+    contract: "AccessControlManager",
+    functionName: "setRestrictedStatus(true)",
+    gasUsed: await gasOf(directAcm.connect(admin).setRestrictedStatus(employee.address, true, 1)),
+  });
+  functions.push({
+    contract: "AccessControlManager",
+    functionName: "setRestrictedStatus(false)",
+    gasUsed: await gasOf(directAcm.connect(admin).setRestrictedStatus(employee.address, false, 0)),
+  });
+
   const UnoptARM = await ethers.getContractFactory("AccessRequestManagerUnoptimized");
   const unoptArm = await UnoptARM.deploy(admin.address, oracle.address, await acm.getAddress());
   const unoptDeployGas = Number((await unoptArm.deploymentTransaction()!.wait())!.gasUsed);
@@ -217,21 +246,21 @@ async function main(): Promise<void> {
 
   const optimizations: OptimizationMetric[] = [
     {
-      operation: "submitRequest (Struct Packing + uint64 + unchecked)",
+      operation: "submitRequest",
       beforeGas: unoptSubmitGas,
       afterGas: submitGas,
       savedGas: unoptSubmitGas - submitGas,
       savedPercent: Number((((unoptSubmitGas - submitGas) / unoptSubmitGas) * 100).toFixed(2)),
     },
     {
-      operation: "attachRecommendation (Packed slot + bytes32 vs string)",
+      operation: "attachRecommendation",
       beforeGas: unoptAttachGas,
       afterGas: attachGas,
       savedGas: unoptAttachGas - attachGas,
       savedPercent: Number((((unoptAttachGas - attachGas) / unoptAttachGas) * 100).toFixed(2)),
     },
     {
-      operation: "approveRequest (immutable ACM + Custom Errors)",
+      operation: "approveRequest",
       beforeGas: unoptApproveGas,
       afterGas: approveGas,
       savedGas: unoptApproveGas - approveGas,
@@ -240,28 +269,30 @@ async function main(): Promise<void> {
   ];
 
   const mainScenarioGas = submitGas + attachGas + approveGas + restrictGas + unrestrictGas + anchorGas;
-  const ethPriceUsd = 3000;
+  // Ціни станом на 23.12.2026, джерела наведено у звіті
+  const ethPriceUsd = 1520;
+  const polPriceUsd = 0.06;
 
-  const costModel = (gas: number, gasPriceGwei: number) => {
-    const eth = (gas * gasPriceGwei) / 1e9;
+  const costModel = (gas: number, gasPriceGwei: number, tokenPriceUsd: number) => {
+    const amount = (gas * gasPriceGwei) / 1e9;
     return {
       gasPriceGwei,
-      eth: Number(eth.toFixed(6)),
-      usd: Number((eth * ethPriceUsd).toFixed(4)),
+      amount: Number(amount.toFixed(7)),
+      usd: Number((amount * tokenPriceUsd).toFixed(4)),
     };
   };
 
   const networksComparison = [
-    { network: "Ethereum L1 (Normal, 5 gwei)", ...costModel(mainScenarioGas, 5) },
-    { network: "Ethereum L1 (High, 30 gwei)", ...costModel(mainScenarioGas, 30) },
-    { network: "Arbitrum One (0.05 gwei)", ...costModel(mainScenarioGas, 0.05) },
-    { network: "Optimism (0.02 gwei)", ...costModel(mainScenarioGas, 0.02) },
-    { network: "Base (0.01 gwei)", ...costModel(mainScenarioGas, 0.01) },
-    { network: "Polygon PoS (30 gwei POL @ $0.50)", gasPriceGwei: 30, eth: Number(((mainScenarioGas * 30) / 1e9).toFixed(6)), usd: Number((((mainScenarioGas * 30) / 1e9) * 0.5).toFixed(4)) },
+    { network: "Ethereum, звичайна ціна", token: "ETH", ...costModel(mainScenarioGas, 1, ethPriceUsd) },
+    { network: "Ethereum, підвищена ціна", token: "ETH", ...costModel(mainScenarioGas, 8, ethPriceUsd) },
+    { network: "Arbitrum One", token: "ETH", ...costModel(mainScenarioGas, 0.02, ethPriceUsd) },
+    { network: "Base", token: "ETH", ...costModel(mainScenarioGas, 0.005, ethPriceUsd) },
+    { network: "Polygon PoS", token: "POL", ...costModel(mainScenarioGas, 272, polPriceUsd) },
   ];
 
   const report = {
     ethPriceUsd,
+    polPriceUsd,
     deployments: {
       AccessControlManager: acmDeployGas,
       AccessRequestManager: armDeployGas,

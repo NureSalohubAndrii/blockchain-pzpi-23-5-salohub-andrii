@@ -1,11 +1,12 @@
 {
-  "ethPriceUsd": 3000,
+  "ethPriceUsd": 1520,
+  "polPriceUsd": 0.06,
   "deployments": {
     "AccessControlManager": 867585,
     "AccessRequestManager": 1652734,
     "AuditAndRestrictionOracle": 1600651,
     "TotalDeployment": 4120970,
-    "AccessRequestManagerUnoptimized": 1034974
+    "AccessRequestManagerUnoptimized": 1660824
   },
   "functions": [
     {
@@ -92,29 +93,69 @@
       "contract": "AccessControlManager",
       "functionName": "unpause",
       "gasUsed": 25077
+    },
+    {
+      "contract": "AccessRequestManager",
+      "functionName": "pause",
+      "gasUsed": 29919
+    },
+    {
+      "contract": "AccessRequestManager",
+      "functionName": "unpause",
+      "gasUsed": 29944
+    },
+    {
+      "contract": "AuditAndRestrictionOracle",
+      "functionName": "pause",
+      "gasUsed": 29964
+    },
+    {
+      "contract": "AuditAndRestrictionOracle",
+      "functionName": "unpause",
+      "gasUsed": 29944
+    },
+    {
+      "contract": "AccessControlManager",
+      "functionName": "grantRole",
+      "gasUsed": 51496
+    },
+    {
+      "contract": "AccessControlManager",
+      "functionName": "grantAccess",
+      "gasUsed": 53772
+    },
+    {
+      "contract": "AccessControlManager",
+      "functionName": "setRestrictedStatus(true)",
+      "gasUsed": 50455
+    },
+    {
+      "contract": "AccessControlManager",
+      "functionName": "setRestrictedStatus(false)",
+      "gasUsed": 28224
     }
   ],
   "optimizations": [
     {
-      "operation": "submitRequest (Struct Packing + uint64 + unchecked)",
-      "beforeGas": 221962,
+      "operation": "submitRequest",
+      "beforeGas": 204808,
       "afterGas": 132258,
-      "savedGas": 89704,
-      "savedPercent": 40.41
+      "savedGas": 72550,
+      "savedPercent": 35.42
     },
     {
-      "operation": "attachRecommendation (Packed slot + bytes32 vs string)",
-      "beforeGas": 121847,
+      "operation": "attachRecommendation",
+      "beforeGas": 127079,
       "afterGas": 82141,
-      "savedGas": 39706,
-      "savedPercent": 32.59
+      "savedGas": 44938,
+      "savedPercent": 35.36
     },
     {
-      "operation": "approveRequest (immutable ACM + Custom Errors)",
-      "beforeGas": 76319,
+      "operation": "approveRequest",
+      "beforeGas": 78104,
       "afterGas": 73924,
-      "savedGas": 2395,
-      "savedPercent": 3.14
+      "savedGas": 4180,
+      "savedPercent": 5.35
     }
   ],
   "mainScenario": {
@@ -147,40 +188,39 @@
     "totalGas": 613733,
     "networksComparison": [
       {
-        "network": "Ethereum L1 (Normal, 5 gwei)",
-        "gasPriceGwei": 5,
-        "eth": 0.003069,
-        "usd": 9.206
+        "network": "Ethereum, звичайна ціна",
+        "token": "ETH",
+        "gasPriceGwei": 1,
+        "amount": 0.0006137,
+        "usd": 0.9329
       },
       {
-        "network": "Ethereum L1 (High, 30 gwei)",
-        "gasPriceGwei": 30,
-        "eth": 0.018412,
-        "usd": 55.236
+        "network": "Ethereum, підвищена ціна",
+        "token": "ETH",
+        "gasPriceGwei": 8,
+        "amount": 0.0049099,
+        "usd": 7.463
       },
       {
-        "network": "Arbitrum One (0.05 gwei)",
-        "gasPriceGwei": 0.05,
-        "eth": 0.000031,
-        "usd": 0.0921
-      },
-      {
-        "network": "Optimism (0.02 gwei)",
+        "network": "Arbitrum One",
+        "token": "ETH",
         "gasPriceGwei": 0.02,
-        "eth": 0.000012,
-        "usd": 0.0368
+        "amount": 0.0000123,
+        "usd": 0.0187
       },
       {
-        "network": "Base (0.01 gwei)",
-        "gasPriceGwei": 0.01,
-        "eth": 0.000006,
-        "usd": 0.0184
+        "network": "Base",
+        "token": "ETH",
+        "gasPriceGwei": 0.005,
+        "amount": 0.0000031,
+        "usd": 0.0047
       },
       {
-        "network": "Polygon PoS (30 gwei POL @ $0.50)",
-        "gasPriceGwei": 30,
-        "eth": 0.018412,
-        "usd": 0.0092
+        "network": "Polygon PoS",
+        "token": "POL",
+        "gasPriceGwei": 272,
+        "amount": 0.1669354,
+        "usd": 0.01
       }
     ]
   }
