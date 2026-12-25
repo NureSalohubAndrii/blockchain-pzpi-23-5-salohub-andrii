@@ -34,5 +34,6 @@ interface IAccessRequestManager {
     error RequestNotFound();
     error InvalidStateForOperation();
     error ApplicantIsRestricted();
+    error ResourceHasNoOwner();
     error ZeroAddress();
 }
