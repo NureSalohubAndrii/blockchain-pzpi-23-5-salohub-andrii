@@ -1,0 +1,32 @@
+{
+  "name": "adaptive-access-lr4-experiments",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "all": "tsx run_all.ts",
+    "exp1": "tsx experiments/exp1_blockchain_gas.ts",
+    "exp1:public": "tsx experiments/exp1_public_networks.ts",
+    "exp2": "tsx experiments/exp2_load_e2e.ts",
+    "exp3": "PYTHONPATH=../lr_3 ${PYTHON:-../lr_3/.venv/bin/python} -W ignore ml_experiments/exp3_ml_robustness.py",
+    "exp4": "tsx experiments/exp4_centralized_vs_bc.ts",
+    "exp5": "tsx experiments/exp5_security_faults.ts",
+    "exp6": "PYTHONPATH=../lr_3 ${PYTHON:-../lr_3/.venv/bin/python} -W ignore ml_experiments/exp6_adversarial_ml.py && tsx experiments/exp6_onchain_v1_v2.ts",
+    "plots": "PYTHONPATH=../lr_3 ${PYTHON:-../lr_3/.venv/bin/python} -W ignore ml_experiments/plot_all.py",
+    "centralized": "tsx centralized_baseline/src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "onnxruntime-node": "^1.20.0",
+    "otpauth": "^9.3.5",
+    "viem": "^2.21.45",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.9.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

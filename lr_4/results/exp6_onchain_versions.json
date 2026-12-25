@@ -1,0 +1,20 @@
+{
+  "experiment": "exp6_onchain_v1_v2",
+  "registration_gas": 103175,
+  "history": [
+    "0x4750dfdd719492f05f934b10bc5f907fb67c9f37a50d73d8d87259f502f6b908",
+    "0x14a0fc848ec1c885395f46c7f40c881072e19a0cbaf09b74654e8b861a61e47d"
+  ],
+  "samples": 50,
+  "v1": {
+    "correct": 34,
+    "found_rejections": 10,
+    "false_rejections": 1
+  },
+  "v2": {
+    "correct": 32,
+    "found_rejections": 9,
+    "false_rejections": 2
+  },
+  "disagreements": 6
+}

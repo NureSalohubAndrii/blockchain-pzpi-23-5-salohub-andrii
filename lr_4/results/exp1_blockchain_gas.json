@@ -1,0 +1,2339 @@
+{
+  "experiment": "exp1_blockchain_gas",
+  "latency_ms": {
+    "submitRequest": {
+      "n": 195,
+      "mean": 15.5604,
+      "std": 8.1048,
+      "min": 9.514,
+      "q1": 12.3095,
+      "median": 13.638,
+      "q3": 15.437,
+      "iqr": 3.1275,
+      "p95": 28.192,
+      "p99": 36.541,
+      "max": 100.62
+    },
+    "attachRecommendation": {
+      "n": 195,
+      "mean": 12.3557,
+      "std": 6.1808,
+      "min": 7.021,
+      "q1": 9.689,
+      "median": 10.843,
+      "q3": 12.4295,
+      "iqr": 2.7405,
+      "p95": 21.1947,
+      "p99": 39.6432,
+      "max": 55.842
+    },
+    "approveRequest": {
+      "n": 195,
+      "mean": 14.7428,
+      "std": 3.8923,
+      "min": 9.583,
+      "q1": 12.205,
+      "median": 13.666,
+      "q3": 16.09,
+      "iqr": 3.885,
+      "p95": 22.8954,
+      "p99": 28.2761,
+      "max": 29.58
+    },
+    "restrictUser": {
+      "n": 25,
+      "mean": 17.15,
+      "std": 3.3707,
+      "min": 12.581,
+      "q1": 15.104,
+      "median": 15.92,
+      "q3": 18.82,
+      "iqr": 3.716,
+      "p95": 22.1588,
+      "p99": 27.0868,
+      "max": 28.551
+    },
+    "unrestrictWithTOTP": {
+      "n": 25,
+      "mean": 16.9449,
+      "std": 7.5072,
+      "min": 11.685,
+      "q1": 14.241,
+      "median": 15.168,
+      "q3": 17.248,
+      "iqr": 3.007,
+      "p95": 20.6754,
+      "p99": 44.0655,
+      "max": 51.368
+    },
+    "anchorAuditBatch": {
+      "n": 25,
+      "mean": 11.9625,
+      "std": 2.9538,
+      "min": 8.712,
+      "q1": 9.434,
+      "median": 11.412,
+      "q3": 13.524,
+      "iqr": 4.09,
+      "p95": 16.2184,
+      "p99": 20.5454,
+      "max": 21.826
+    }
+  },
+  "latency_raw_ms": {
+    "submitRequest": [
+      15.491,
+      14.422,
+      12.928,
+      20.538,
+      21.004,
+      15.094,
+      15.042,
+      15.015,
+      16.111,
+      23.742,
+      13.536,
+      13.291,
+      12.523,
+      13.839,
+      12.01,
+      13.21,
+      16.368,
+      12.29,
+      12.488,
+      30.807,
+      17.957,
+      27.577,
+      16.744,
+      12.224,
+      13.72,
+      12.358,
+      19.789,
+      15.912,
+      13.65,
+      15.206,
+      14.3,
+      13.142,
+      13.498,
+      19.25,
+      19.576,
+      12.253,
+      27.542,
+      12.868,
+      12.444,
+      13.505,
+      14.875,
+      12.203,
+      12.51,
+      14.456,
+      13.638,
+      14.841,
+      12.693,
+      17.369,
+      13.355,
+      14.789,
+      39.439,
+      13.008,
+      11.27,
+      14.699,
+      36.356,
+      13.059,
+      13.952,
+      11.497,
+      14.19,
+      13.605,
+      12.434,
+      14.969,
+      13.489,
+      16.099,
+      11.235,
+      15.268,
+      10.894,
+      13.83,
+      20.713,
+      11.766,
+      12.803,
+      15.417,
+      14.31,
+      14.953,
+      13.684,
+      15.355,
+      12.523,
+      15.628,
+      10.467,
+      11.167,
+      12.946,
+      14.467,
+      13.87,
+      11.68,
+      12.303,
+      12.299,
+      12.396,
+      10.44,
+      14.909,
+      17.678,
+      17.385,
+      15.182,
+      16.332,
+      11.8,
+      10.413,
+      10.135,
+      15.292,
+      13.858,
+      11.398,
+      10.449,
+      13.434,
+      16.619,
+      15.412,
+      19.777,
+      23.559,
+      13.882,
+      21.824,
+      13.643,
+      13.676,
+      12.033,
+      18.068,
+      12.204,
+      20.471,
+      100.62,
+      14.313,
+      19.295,
+      25.213,
+      16.096,
+      15.572,
+      14.716,
+      13.956,
+      35.629,
+      13.275,
+      14.23,
+      16.712,
+      13.265,
+      12.885,
+      12.894,
+      12.668,
+      10.601,
+      12.316,
+      11.062,
+      14.608,
+      35.895,
+      13.309,
+      13.483,
+      13.446,
+      13.375,
+      11.266,
+      24.238,
+      19.907,
+      12.018,
+      10.126,
+      10.352,
+      11.806,
+      13.474,
+      13.348,
+      31.165,
+      14.101,
+      16.066,
+      11.814,
+      14.009,
+      14.022,
+      13.592,
+      14.36,
+      15.087,
+      17.126,
+      14.677,
+      16.483,
+      24.276,
+      12.699,
+      32.399,
+      14.257,
+      11.69,
+      13.131,
+      14.234,
+      15.457,
+      16.083,
+      14.727,
+      12.639,
+      11.496,
+      9.514,
+      10.139,
+      13.544,
+      13.616,
+      29.627,
+      13.132,
+      12.644,
+      10.716,
+      10.284,
+      11.196,
+      12.441,
+      11.416,
+      10.006,
+      9.633,
+      12.518,
+      9.8,
+      10.201,
+      9.789,
+      34.65,
+      18.077,
+      12.348,
+      11.066,
+      11.654,
+      14.194,
+      12.071,
+      10.45,
+      25.392,
+      12.147,
+      12.927
+    ],
+    "attachRecommendation": [
+      13.44,
+      12.217,
+      11.477,
+      20.217,
+      17.744,
+      20.439,
+      11.121,
+      10.878,
+      23.496,
+      10.518,
+      10.015,
+      9.99,
+      10.698,
+      9.06,
+      9.038,
+      10.22,
+      10.75,
+      10.011,
+      12.746,
+      20.82,
+      11.808,
+      14.427,
+      10.11,
+      9.92,
+      10.534,
+      9.414,
+      11.203,
+      12.02,
+      18.653,
+      28.542,
+      9.602,
+      12.928,
+      10.885,
+      11.235,
+      10.064,
+      9.797,
+      12.196,
+      14.27,
+      12.346,
+      10.489,
+      10.005,
+      10.156,
+      9.933,
+      10.634,
+      24.036,
+      14.021,
+      9.143,
+      14.929,
+      14.037,
+      11.446,
+      54.953,
+      10.241,
+      12.009,
+      12.43,
+      16.546,
+      15.379,
+      11.525,
+      10.857,
+      12.083,
+      19.916,
+      22.069,
+      9.927,
+      20.214,
+      9.572,
+      10.455,
+      10.588,
+      11.541,
+      12.953,
+      9.7,
+      13.747,
+      9.411,
+      12.145,
+      18.958,
+      11.305,
+      8.93,
+      12.412,
+      9.792,
+      12.162,
+      8.037,
+      8.882,
+      9.271,
+      10.851,
+      8.488,
+      7.949,
+      10.364,
+      9.744,
+      11.476,
+      8.558,
+      11.498,
+      8.862,
+      11.026,
+      25.288,
+      9.579,
+      9.03,
+      9.108,
+      8.768,
+      13.101,
+      10.807,
+      9.335,
+      8.115,
+      11.039,
+      13.948,
+      13.04,
+      26.928,
+      11.791,
+      35.621,
+      13.739,
+      10.226,
+      14.719,
+      10.413,
+      20.034,
+      10.881,
+      20.371,
+      14.744,
+      10.72,
+      11.885,
+      16.37,
+      11.043,
+      11.07,
+      38.666,
+      11.642,
+      11.21,
+      10.096,
+      14.869,
+      10.944,
+      12.133,
+      10.953,
+      9.666,
+      9.968,
+      12.203,
+      9.486,
+      12.832,
+      10.797,
+      13.108,
+      14.735,
+      11.904,
+      14.025,
+      10.264,
+      10.022,
+      10.173,
+      12.84,
+      8.616,
+      8.742,
+      10.839,
+      8.468,
+      10.578,
+      55.842,
+      11.997,
+      13.653,
+      10.999,
+      10.885,
+      12.892,
+      11.254,
+      11.452,
+      12.324,
+      12.213,
+      12.429,
+      12.638,
+      11.85,
+      10.788,
+      13.193,
+      10.934,
+      11.588,
+      9.765,
+      9.678,
+      10.289,
+      11.335,
+      10.15,
+      9.944,
+      8.876,
+      8.542,
+      7.517,
+      7.863,
+      9.604,
+      10.306,
+      12.518,
+      7.977,
+      9.165,
+      8.634,
+      8.152,
+      8.602,
+      9.061,
+      8.707,
+      10.024,
+      7.021,
+      8.833,
+      8.857,
+      8.187,
+      8.177,
+      8.925,
+      9.737,
+      8.888,
+      8.089,
+      8.885,
+      9.922,
+      8.664,
+      10.286,
+      12.938,
+      10.563,
+      10.843
+    ],
+    "approveRequest": [
+      14.91,
+      19.315,
+      14.557,
+      16.474,
+      19.954,
+      15.781,
+      13.477,
+      12.559,
+      21.03,
+      14.491,
+      13.552,
+      11.141,
+      22.57,
+      11.846,
+      14.722,
+      14.42,
+      11.091,
+      13.774,
+      18.505,
+      21.065,
+      21.894,
+      16.255,
+      28.183,
+      15.32,
+      14.402,
+      12.382,
+      13.528,
+      17.314,
+      14.033,
+      13.984,
+      16.272,
+      13.289,
+      13.652,
+      11.862,
+      13.963,
+      10.743,
+      13.511,
+      12.22,
+      13.372,
+      11.748,
+      12.841,
+      11.858,
+      11.628,
+      12.452,
+      15.503,
+      12.804,
+      12.417,
+      12.472,
+      13.826,
+      18.48,
+      21.612,
+      12.212,
+      13.27,
+      10.761,
+      13.958,
+      13.492,
+      12.922,
+      28.606,
+      13.97,
+      14.217,
+      12.936,
+      13.614,
+      16.977,
+      26.398,
+      11.759,
+      10.425,
+      19.942,
+      14.263,
+      14.973,
+      11.929,
+      15.804,
+      14.982,
+      21.877,
+      19.635,
+      11.855,
+      14.777,
+      12.85,
+      28.255,
+      10.321,
+      11.627,
+      14.543,
+      10.592,
+      10.601,
+      10.717,
+      14.03,
+      10.983,
+      18.009,
+      13.093,
+      13.005,
+      11.062,
+      12.791,
+      24.116,
+      13.504,
+      10.531,
+      14.003,
+      10.432,
+      12.644,
+      11.276,
+      16.714,
+      12.071,
+      13.216,
+      16.798,
+      17.873,
+      15.166,
+      12.504,
+      24.223,
+      13.326,
+      13.361,
+      17.448,
+      21.247,
+      17.743,
+      12.194,
+      29.58,
+      19.16,
+      13.328,
+      17.374,
+      14.525,
+      18.191,
+      13.666,
+      22.866,
+      14.139,
+      12.964,
+      16.568,
+      14.858,
+      19.583,
+      13.91,
+      12.981,
+      11.265,
+      12.223,
+      18.415,
+      16.135,
+      22.964,
+      14.988,
+      15.601,
+      14.351,
+      16.785,
+      17.609,
+      12.816,
+      16.78,
+      15.093,
+      12.398,
+      11.17,
+      10.862,
+      12.266,
+      14.826,
+      14.029,
+      25.333,
+      23.225,
+      19.697,
+      12.056,
+      14.384,
+      14.655,
+      13.233,
+      19.11,
+      17.21,
+      15.1,
+      18.841,
+      15.022,
+      13.729,
+      13.342,
+      13.045,
+      11.462,
+      13.069,
+      11.44,
+      14.154,
+      17.17,
+      13.321,
+      13.763,
+      15.161,
+      11.03,
+      10.812,
+      12.038,
+      10.517,
+      12.84,
+      13.897,
+      12.483,
+      11.475,
+      13.764,
+      11.56,
+      20.66,
+      11.299,
+      12.59,
+      12.198,
+      14.805,
+      9.583,
+      9.675,
+      10.247,
+      10.074,
+      10.173,
+      13.485,
+      19.674,
+      15.433,
+      16.045,
+      11.541,
+      10.724,
+      10.924,
+      14.814,
+      12.503,
+      12.05,
+      11.871
+    ],
+    "restrictUser": [
+      15.473,
+      15.142,
+      15.771,
+      11.711,
+      12.757,
+      14.502,
+      15.104,
+      15.374,
+      16.597,
+      15.329,
+      19.634,
+      16.151,
+      28.551,
+      12.581,
+      19.472,
+      15.92,
+      20.994,
+      17.901,
+      16.347,
+      15.463,
+      20.788,
+      15.023,
+      15.208,
+      15.902,
+      14.732,
+      15.089,
+      16.047,
+      14.771,
+      18.82,
+      22.45
+    ],
+    "unrestrictWithTOTP": [
+      26.384,
+      13.53,
+      13.225,
+      12.933,
+      18.662,
+      12.91,
+      12.373,
+      14.241,
+      13.957,
+      13.925,
+      15.168,
+      18.547,
+      13.653,
+      19.613,
+      16.124,
+      15.265,
+      17.259,
+      18.782,
+      20.941,
+      15.093,
+      15.135,
+      15.182,
+      14.84,
+      51.368,
+      14.271,
+      16.042,
+      11.685,
+      15.692,
+      14.309,
+      17.248
+    ],
+    "anchorAuditBatch": [
+      9.527,
+      10.924,
+      13.946,
+      8.285,
+      10.729,
+      9.203,
+      9.21,
+      9.006,
+      8.927,
+      8.712,
+      10.691,
+      12.038,
+      11.196,
+      9.913,
+      14.019,
+      11.651,
+      9.337,
+      13.524,
+      11.608,
+      9.434,
+      15.132,
+      13.799,
+      11.412,
+      16.49,
+      13.06,
+      12.044,
+      21.826,
+      11.151,
+      11.394,
+      14.286
+    ]
+  },
+  "gas": {
+    "submitRequest": {
+      "n": 200,
+      "mean": 115243.5,
+      "std": 1209.1526,
+      "min": 115158,
+      "q1": 115158,
+      "median": 115158,
+      "q3": 115158,
+      "iqr": 0,
+      "p95": 115158,
+      "p99": 115158,
+      "max": 132258
+    },
+    "attachRecommendation": {
+      "n": 200,
+      "mean": 84556.5,
+      "std": 4.3271,
+      "min": 84534,
+      "q1": 84558,
+      "median": 84558,
+      "q3": 84558,
+      "iqr": 0,
+      "p95": 84558,
+      "p99": 84558,
+      "max": 84558
+    },
+    "approveRequest": {
+      "n": 200,
+      "mean": 73924,
+      "std": 0,
+      "min": 73924,
+      "q1": 73924,
+      "median": 73924,
+      "q3": 73924,
+      "iqr": 0,
+      "p95": 73924,
+      "p99": 73924,
+      "max": 73924
+    },
+    "restrictUser": {
+      "n": 30,
+      "mean": 139382.2,
+      "std": 3120.6689,
+      "min": 138793,
+      "q1": 138808,
+      "median": 138817,
+      "q3": 138817,
+      "iqr": 9,
+      "p95": 138817,
+      "p99": 150949.48,
+      "max": 155905
+    },
+    "unrestrictWithTOTP": {
+      "n": 30,
+      "mean": 75492.8,
+      "std": 8.7352,
+      "min": 75462,
+      "q1": 75486,
+      "median": 75498,
+      "q3": 75498,
+      "iqr": 12,
+      "p95": 75498,
+      "p99": 75498,
+      "max": 75498
+    },
+    "anchorAuditBatch": {
+      "n": 30,
+      "mean": 80001.8,
+      "std": 3122.2474,
+      "min": 79421,
+      "q1": 79433,
+      "median": 79433,
+      "q3": 79433,
+      "iqr": 0,
+      "p95": 79433,
+      "p99": 91574,
+      "max": 96533
+    }
+  },
+  "typical_gas": {
+    "submitRequest": 115158,
+    "attachRecommendation": 84558,
+    "approveRequest": 73924,
+    "restrictUser": 138817,
+    "unrestrictWithTOTP": 75498,
+    "anchorAuditBatch": 79433
+  },
+  "request_cycle_gas": 273640,
+  "incident_cycle_gas": 214315,
+  "deployment_gas": {
+    "AccessControlManager": 867585,
+    "AccessRequestManager": 1835313,
+    "AuditAndRestrictionOracle": 1790097
+  },
+  "record_scaling": [
+    {
+      "record_index": 1,
+      "submit_gas": 132258,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 2,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 3,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 4,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 5,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 6,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 7,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 8,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 9,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 10,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 11,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 12,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 13,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 14,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 15,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 16,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 17,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 18,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 19,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 20,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 21,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 22,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 23,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 24,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 25,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 26,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 27,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 28,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 29,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 30,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 31,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 32,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 33,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 34,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 35,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 36,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 37,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 38,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 39,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 40,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 41,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 42,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 43,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 44,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 45,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 46,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 47,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 48,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 49,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 50,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 51,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 52,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 53,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 54,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 55,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 56,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 57,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 58,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 59,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 60,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 61,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 62,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 63,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 64,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 65,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 66,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 67,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 68,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 69,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 70,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 71,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 72,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 73,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 74,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 75,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 76,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 77,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 78,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 79,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 80,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 81,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 82,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 83,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 84,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 85,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 86,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 87,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 88,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 89,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 90,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 91,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 92,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 93,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 94,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 95,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 96,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 97,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 98,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 99,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 100,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 101,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 102,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 103,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 104,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 105,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 106,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 107,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 108,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 109,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 110,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 111,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 112,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 113,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 114,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 115,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 116,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 117,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 118,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 119,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 120,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 121,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 122,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 123,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 124,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 125,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 126,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 127,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 128,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 129,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 130,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 131,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 132,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 133,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 134,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 135,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 136,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 137,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 138,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 139,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 140,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 141,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 142,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 143,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 144,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 145,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 146,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 147,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 148,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 149,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 150,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 151,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 152,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 153,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 154,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 155,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 156,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 157,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 158,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 159,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 160,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 161,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 162,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 163,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 164,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 165,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 166,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 167,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 168,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 169,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 170,
+      "submit_gas": 115158,
+      "attach_gas": 84534,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 171,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 172,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 173,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 174,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 175,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 176,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 177,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 178,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 179,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 180,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 181,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 182,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 183,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 184,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 185,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 186,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 187,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 188,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 189,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 190,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 191,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 192,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 193,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 194,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 195,
+      "submit_gas": 115158,
+      "attach_gas": 84546,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 196,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 197,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 198,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 199,
+      "submit_gas": 115158,
+      "attach_gas": 84534,
+      "approve_gas": 73924
+    },
+    {
+      "record_index": 200,
+      "submit_gas": 115158,
+      "attach_gas": 84558,
+      "approve_gas": 73924
+    }
+  ],
+  "merkle_scaling": [
+    {
+      "batch_size": 4,
+      "proof_length": 2,
+      "anchor_gas": 96533,
+      "verify_leaf_gas": 26494,
+      "verified": true
+    },
+    {
+      "batch_size": 4,
+      "proof_length": 2,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 26504,
+      "verified": true
+    },
+    {
+      "batch_size": 4,
+      "proof_length": 2,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 26494,
+      "verified": true
+    },
+    {
+      "batch_size": 4,
+      "proof_length": 2,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 26504,
+      "verified": true
+    },
+    {
+      "batch_size": 4,
+      "proof_length": 2,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 26482,
+      "verified": true
+    },
+    {
+      "batch_size": 16,
+      "proof_length": 4,
+      "anchor_gas": 79421,
+      "verify_leaf_gas": 28610,
+      "verified": true
+    },
+    {
+      "batch_size": 16,
+      "proof_length": 4,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 28610,
+      "verified": true
+    },
+    {
+      "batch_size": 16,
+      "proof_length": 4,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 28580,
+      "verified": true
+    },
+    {
+      "batch_size": 16,
+      "proof_length": 4,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 28580,
+      "verified": true
+    },
+    {
+      "batch_size": 16,
+      "proof_length": 4,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 28580,
+      "verified": true
+    },
+    {
+      "batch_size": 64,
+      "proof_length": 6,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 31170,
+      "verified": true
+    },
+    {
+      "batch_size": 64,
+      "proof_length": 6,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 31140,
+      "verified": true
+    },
+    {
+      "batch_size": 64,
+      "proof_length": 6,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 31140,
+      "verified": true
+    },
+    {
+      "batch_size": 64,
+      "proof_length": 6,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 31170,
+      "verified": true
+    },
+    {
+      "batch_size": 64,
+      "proof_length": 6,
+      "anchor_gas": 79421,
+      "verify_leaf_gas": 31140,
+      "verified": true
+    },
+    {
+      "batch_size": 256,
+      "proof_length": 8,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 33730,
+      "verified": true
+    },
+    {
+      "batch_size": 256,
+      "proof_length": 8,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 33670,
+      "verified": true
+    },
+    {
+      "batch_size": 256,
+      "proof_length": 8,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 33580,
+      "verified": true
+    },
+    {
+      "batch_size": 256,
+      "proof_length": 8,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 33730,
+      "verified": true
+    },
+    {
+      "batch_size": 256,
+      "proof_length": 8,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 33580,
+      "verified": true
+    },
+    {
+      "batch_size": 1024,
+      "proof_length": 10,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 36290,
+      "verified": true
+    },
+    {
+      "batch_size": 1024,
+      "proof_length": 10,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 36260,
+      "verified": true
+    },
+    {
+      "batch_size": 1024,
+      "proof_length": 10,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 36260,
+      "verified": true
+    },
+    {
+      "batch_size": 1024,
+      "proof_length": 10,
+      "anchor_gas": 79421,
+      "verify_leaf_gas": 36260,
+      "verified": true
+    },
+    {
+      "batch_size": 1024,
+      "proof_length": 10,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 36200,
+      "verified": true
+    },
+    {
+      "batch_size": 4096,
+      "proof_length": 12,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 38730,
+      "verified": true
+    },
+    {
+      "batch_size": 4096,
+      "proof_length": 12,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 38850,
+      "verified": true
+    },
+    {
+      "batch_size": 4096,
+      "proof_length": 12,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 38820,
+      "verified": true
+    },
+    {
+      "batch_size": 4096,
+      "proof_length": 12,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 38790,
+      "verified": true
+    },
+    {
+      "batch_size": 4096,
+      "proof_length": 12,
+      "anchor_gas": 79433,
+      "verify_leaf_gas": 38790,
+      "verified": true
+    }
+  ],
+  "monthly_load": {
+    "requests": 30000,
+    "incidents": 1050,
+    "audit_batches": 720,
+    "gas": 8491422510
+  },
+  "costs": [
+    {
+      "network": "Ethereum, 1 гвей",
+      "gas_price_gwei": 1,
+      "token_usd": 1520,
+      "request_usd": 0.4159,
+      "month_usd": 12906.96
+    },
+    {
+      "network": "Ethereum, 8 гвей",
+      "gas_price_gwei": 8,
+      "token_usd": 1520,
+      "request_usd": 3.327,
+      "month_usd": 103255.7
+    },
+    {
+      "network": "Arbitrum One",
+      "gas_price_gwei": 0.02,
+      "token_usd": 1520,
+      "request_usd": 0.008319,
+      "month_usd": 258.14
+    },
+    {
+      "network": "Base",
+      "gas_price_gwei": 0.005,
+      "token_usd": 1520,
+      "request_usd": 0.00208,
+      "month_usd": 64.53
+    },
+    {
+      "network": "Polygon PoS",
+      "gas_price_gwei": 272,
+      "token_usd": 0.06,
+      "request_usd": 0.004466,
+      "month_usd": 138.58
+    }
+  ]
+}

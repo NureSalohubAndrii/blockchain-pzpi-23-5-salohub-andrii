@@ -1,0 +1,259 @@
+{
+  "experiment": "exp5_security_faults",
+  "attacks_total": 10,
+  "attacks_blocked": 7,
+  "attacks_partial": 1,
+  "attacks_succeeded": 2,
+  "attacks": [
+    {
+      "id": "A1",
+      "name": "Виклик функцій без ролі",
+      "target": "Контракти",
+      "checks": [
+        {
+          "step": "стороння адреса викликає attachRecommendation",
+          "expected": "AccessControlUnauthorizedAccount",
+          "actual": "AccessControlUnauthorizedAccount"
+        },
+        {
+          "step": "працівник викликає restrictUser",
+          "expected": "AccessControlUnauthorizedAccount",
+          "actual": "AccessControlUnauthorizedAccount"
+        },
+        {
+          "step": "оракул викликає grantAccess",
+          "expected": "AccessControlUnauthorizedAccount",
+          "actual": "AccessControlUnauthorizedAccount"
+        }
+      ],
+      "outcome": "відбито"
+    },
+    {
+      "id": "A2",
+      "name": "Незареєстрована модель",
+      "target": "Контракти",
+      "checks": [
+        {
+          "step": "рекомендація з хешем невідомої моделі",
+          "expected": "ModelVersionNotRegistered",
+          "actual": "ModelVersionNotRegistered"
+        }
+      ],
+      "outcome": "відбито"
+    },
+    {
+      "id": "A3",
+      "name": "Повторна відправка результату",
+      "target": "Контракти",
+      "checks": [
+        {
+          "step": "друга рекомендація APPROVE після REJECT",
+          "expected": "InvalidStateTransition",
+          "actual": "InvalidStateTransition"
+        }
+      ],
+      "outcome": "відбито"
+    },
+    {
+      "id": "A4",
+      "name": "Схвалення в обхід правил",
+      "target": "Контракти",
+      "checks": [
+        {
+          "step": "заявник схвалює власну заявку",
+          "expected": "NotResourceOwner",
+          "actual": "NotResourceOwner"
+        },
+        {
+          "step": "власник схвалює заявку обмеженого користувача",
+          "expected": "ApplicantIsRestricted",
+          "actual": "ApplicantIsRestricted"
+        }
+      ],
+      "outcome": "відбито"
+    },
+    {
+      "id": "A5",
+      "name": "Обхід другого фактора",
+      "target": "Контракти, 2FA",
+      "checks": [
+        {
+          "step": "підпис чужим ключем",
+          "expected": "InvalidTOTPProof",
+          "actual": "InvalidTOTPProof"
+        },
+        {
+          "step": "підпис, якому 180 секунд",
+          "expected": "TOTPWindowExpired",
+          "actual": "TOTPWindowExpired"
+        },
+        {
+          "step": "старий підпис для того самого інциденту",
+          "expected": "IncidentAlreadyResolved",
+          "actual": "IncidentAlreadyResolved"
+        },
+        {
+          "step": "старий підпис для нового інциденту",
+          "expected": "InvalidTOTPProof",
+          "actual": "InvalidTOTPProof"
+        }
+      ],
+      "outcome": "відбито"
+    },
+    {
+      "id": "A6",
+      "name": "Підміна доказу в базі даних",
+      "target": "Сховище",
+      "checks": [
+        {
+          "step": "перевірка до зміни",
+          "expected": "true",
+          "actual": "true"
+        },
+        {
+          "step": "перевірка після SQL UPDATE",
+          "expected": "false",
+          "actual": "false"
+        }
+      ],
+      "outcome": "відбито"
+    },
+    {
+      "id": "A7",
+      "name": "Неприпустимі вхідні дані",
+      "target": "API, модель",
+      "checks": [
+        {
+          "step": "від’ємний номер ресурсу",
+          "expected": "422",
+          "actual": "422"
+        },
+        {
+          "step": "година 99 і частка помилок 5",
+          "expected": "422",
+          "actual": "422"
+        }
+      ],
+      "outcome": "відбито"
+    },
+    {
+      "id": "A8",
+      "name": "Підроблений профіль заявника",
+      "target": "API, модель",
+      "outcome": "вдалася",
+      "checks": [
+        {
+          "step": "справжній профіль",
+          "expected": "REJECT",
+          "actual": "REJECT"
+        },
+        {
+          "step": "та сама людина з чужим профілем",
+          "expected": "REJECT",
+          "actual": "APPROVE"
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "Фальшива телеметрія від чужого імені",
+      "target": "API",
+      "outcome": "вдалася",
+      "checks": [
+        {
+          "step": "запит без автентифікації",
+          "expected": "401",
+          "actual": "200"
+        },
+        {
+          "step": "невинний користувач подає заявку",
+          "expected": "SUCCESS",
+          "actual": "ApplicantIsRestricted"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "Викрадений ключ оракула",
+      "target": "Оракул",
+      "outcome": "частково",
+      "checks": [
+        {
+          "step": "видача права",
+          "expected": "AccessControlUnauthorizedAccount",
+          "actual": "AccessControlUnauthorizedAccount"
+        },
+        {
+          "step": "схвалення заявки",
+          "expected": "NotResourceOwner",
+          "actual": "NotResourceOwner"
+        },
+        {
+          "step": "обмеження будь-якого користувача",
+          "expected": "AccessControlUnauthorizedAccount",
+          "actual": "SUCCESS"
+        },
+        {
+          "step": "той самий виклик після replaceOracle",
+          "expected": "AccessControlUnauthorizedAccount",
+          "actual": "AccessControlUnauthorizedAccount"
+        }
+      ]
+    }
+  ],
+  "faults_total": 4,
+  "faults_passed": 4,
+  "faults": [
+    {
+      "id": "F1",
+      "name": "Оракул вимкнено, потім запущено знову",
+      "passed": true,
+      "observed": {
+        "while_down": "PENDING",
+        "processed_after_start": 1,
+        "repeated": 0,
+        "after": "RECOMMENDED"
+      }
+    },
+    {
+      "id": "F2",
+      "name": "База даних недоступна",
+      "passed": true,
+      "observed": {
+        "while_broken": "PENDING",
+        "api_decisions": 500,
+        "api_health": 200,
+        "log": "ERROR: file is not a database",
+        "processed_after_restore": 1
+      }
+    },
+    {
+      "id": "F3",
+      "name": "Транзакцію оракула відхилено (контракт на паузі)",
+      "passed": true,
+      "observed": {
+        "while_paused": "PENDING",
+        "log": "ERROR: The contract function \"attachRecommendation\" reverted. ",
+        "processed_after_unpause": 1
+      }
+    },
+    {
+      "id": "F4",
+      "name": "Вузол блокчейну недоступний",
+      "passed": true,
+      "observed": {
+        "api_health": {
+          "status": "ok",
+          "runtime": "node-ts-onnx",
+          "blockchain_connected": false,
+          "block_number": null,
+          "timestamp": "2026-12-23T20:23:24.996Z"
+        },
+        "anomaly_detected": true,
+        "user_restricted": false,
+        "message": "Blockchain not connected",
+        "processed_after_restore": 1
+      }
+    }
+  ]
+}

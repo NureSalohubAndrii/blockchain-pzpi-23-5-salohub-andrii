@@ -1,0 +1,101 @@
+{
+  "source": "Транзакції сценарію ЛР 2 у Sepolia. Номери блоків і час узято з Etherscan 23.12.2026",
+  "wallet": "0x8E5e55FC05cb8D7AF1C337BF74728eE53BaB6417",
+  "note": "Скрипти ЛР 2 надсилають наступну транзакцію після двох підтверджень попередньої та паузи 3 с. Друге підтвердження з'являється щонайменше через 12 с після першого, тому від надсилання до включення в блок минуло не більше ніж interval_sec - 12 секунд (поле confirmed_within_sec)",
+  "transactions": [
+    {
+      "step": "deploy ACM",
+      "hash": "0x87d8bd72b258db8d6bdf4b40647e6b7bb73d58b411746b27a4c3a673bcb3beec",
+      "block": 12377356,
+      "time": "2026-12-20 16:32:36"
+    },
+    {
+      "step": "deploy ARM",
+      "hash": "0xff981f927886f4e612ceb2c878ede45a788ee83db984b33df329a16e167e990a",
+      "block": 12377364,
+      "time": "2026-12-20 16:34:12",
+      "interval_sec": 96,
+      "excluded": "Між цими транзакціями скрипт міг бути запущений заново, тому проміжок не характеризує мережу"
+    },
+    {
+      "step": "deploy Audit",
+      "hash": "0xbff8f0e3003bff641669841232b5f27d19f9f372a7b3d4b29658b9bb50a31380",
+      "block": 12377369,
+      "time": "2026-12-20 16:35:12",
+      "interval_sec": 60,
+      "excluded": "Між цими транзакціями скрипт міг бути запущений заново, тому проміжок не характеризує мережу"
+    },
+    {
+      "step": "grantRole",
+      "hash": "0xc50ac9e62ffdad509ef77ee1805e2d02ab0701e72453131c37be7271fb96a66b",
+      "block": 12377371,
+      "time": "2026-12-20 16:35:36",
+      "interval_sec": 24,
+      "confirmed_within_sec": 12
+    },
+    {
+      "step": "grantRole",
+      "hash": "0xdc28f424b29b1af5f37331a6153e5228fbf27cc85534e6ae61e62a2f425337ec",
+      "block": 12377373,
+      "time": "2026-12-20 16:36:00",
+      "interval_sec": 24,
+      "confirmed_within_sec": 12
+    },
+    {
+      "step": "setResourceOwner",
+      "hash": "0x380bd54643ba96e637d104e030054c8b5c5be1c9bdd049c487c115b4eae91ed8",
+      "block": 12377383,
+      "time": "2026-12-20 16:38:12",
+      "interval_sec": 132,
+      "excluded": "Між цими транзакціями скрипт міг бути запущений заново, тому проміжок не характеризує мережу"
+    },
+    {
+      "step": "submitRequest",
+      "hash": "0xafe4392ea58abd839677a22f7ea0cb1ba42298898ebc1ed24f49b1e0e6009e06",
+      "block": 12377385,
+      "time": "2026-12-20 16:38:36",
+      "interval_sec": 24,
+      "confirmed_within_sec": 12
+    },
+    {
+      "step": "attachRecommendation",
+      "hash": "0xc4df353054beb45cfba87472dc411fdc3af3e83fa341068a0e6a589de728ed4d",
+      "block": 12377387,
+      "time": "2026-12-20 16:39:00",
+      "interval_sec": 24,
+      "confirmed_within_sec": 12
+    },
+    {
+      "step": "approveRequest",
+      "hash": "0x9534b0c6df798ef34abf144c8bf336ab31b0bf541b4adf8161682f8da57b960a",
+      "block": 12377389,
+      "time": "2026-12-20 16:39:24",
+      "interval_sec": 24,
+      "confirmed_within_sec": 12
+    },
+    {
+      "step": "restrictUser",
+      "hash": "0x883466f8354098821958b2d5ba3c6f6986f21bedf48dc83341e663eb2912e52b",
+      "block": 12377391,
+      "time": "2026-12-20 16:39:48",
+      "interval_sec": 24,
+      "confirmed_within_sec": 12
+    },
+    {
+      "step": "unrestrictWithTOTP",
+      "hash": "0xbe11f7a9cc906d8a5eef8696c7c25920ec2b1b303d9b6122ea0246263791abba",
+      "block": 12377393,
+      "time": "2026-12-20 16:40:12",
+      "interval_sec": 24,
+      "confirmed_within_sec": 12
+    },
+    {
+      "step": "anchorAuditBatch",
+      "hash": "0xef574c5d497ca34435fd2827d91371986820775345d3d25d9590ae1dd12844f3",
+      "block": 12377395,
+      "time": "2026-12-20 16:40:48",
+      "interval_sec": 36,
+      "confirmed_within_sec": 24
+    }
+  ]
+}
